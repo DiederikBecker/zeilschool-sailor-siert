@@ -1240,7 +1240,7 @@ uniform float uRef,uOn,uT,uU,uHs,uLam,uA0,uSmF,uBV,uBL,uBB,uBS,uRip,uMH;uniform 
     const sph=(r,m,x,y,z,sx=1,sy=1,sz=1,par=spine)=>{const o=new T.Mesh(new T.SphereGeometry(r*sm,22,16),m);o.position.set(x*sm,y*sm,z*sm);o.scale.set(sx,sy,sz);return add(o,par)};
     const lathe=(prof,m,y0,sz)=>{const g=new T.LatheGeometry(prof.map(([r,y])=>new T.Vector2(r*sm,y*sm)),28);const o=new T.Mesh(g,m);o.position.y=y0*sm;o.scale.z=sz;return add(o)};
     // heupen en zitvlak
-    sph(0.155,pants,0,0.075,0.02,1.05,0.62,0.95,man);
+    sph(0.13,pants,0,0.1,0.0,1.0,0.62,0.78,man);for(const bx of[-1,1])sph(0.078,pants,bx*0.068,0.072,0.045,1.0,0.8,1.0,man); // bekken + billen
     // romp: getailleerd lijf (shirt) en een zwemvest eroverheen
     lathe([[0.001,0.0],[0.14,0.0],[0.155,0.06],[0.145,0.18],[0.165,0.32],[0.18,0.42],[0.15,0.48],[0.06,0.52],[0.001,0.53]],shirt,0.02,0.62);
     lathe([[0.155,0],[0.17,0.04],[0.165,0.14],[0.18,0.24],[0.19,0.31],[0.168,0.36],[0.15,0.37]],vest,0.1,0.72);
@@ -2485,26 +2485,29 @@ uniform float uRef,uOn,uT,uU,uHs,uLam,uA0,uSmF,uBV,uBL,uBB,uBS,uRip,uMH;uniform 
     if(parts.feJ){const jf=st.flap?Math.sin(performance.now()/170)*0.12:0,ja=st.side*(tr*0.8+jf);if(jib.userData.ax)jib.quaternion.setFromAxisAngle(jib.userData.ax,ja);else jib.rotation.y=ja;parts.feJ.scale.x=st.flap?Math.sin(performance.now()/120)*0.6:(Math.sign(ja)||1)}
     {const {hullG,man,spine,legs,arms,ext,sheetS,blocks,knob,bEnd,bMid,sm,B,L,cw,cA,cF,cd,rL}=parts;
      const tw=-st.side; view.mx=(view.mx??tw)+(tw-(view.mx??tw))*0.06; const w=view.mx, ws=Math.sign(w)||1;
+     const SEATS={opti:{h:[0.43,0.0,0.22,-0.27,0.2,-0.37,0.56]},laser:{h:[0.53,0.01,0.15,-0.06,0.22,-0.15,0.66]},feva:{h:[0.54,0.03,0.3,-0.07,0.4,-0.17,0.67],c:[0.59,0.03,0.3,-0.06,0.4,-0.16,0.72]},v420:{h:[0.61,0.07,0.38,-0.08,0.5,-0.18,0.75],c:[0.68,0.07,0.38,-0.07,0.5,-0.17,0.81]},valk:{h:[0.76,0.46,0.55,0.39,0.38,0.03,0.89],c:[0.77,0.48,0.55,0.41,0.38,0.05,0.9]}};
+     const SE=(SEATS[st.P.type]||SEATS.opti),SH=SE.h,SC_=SE.c||SE.h; // [zit-x, dek-y, buk-x, buk-y, voeten max-x, bodem-y, buitenrand-x]
      const VKa=st.P.type==='valk',dy=parts.dy||0,zh=VKa?-L/2+5.25*sm:st.P.type==='v420'?-L/2+3.25*sm:st.P.type==='feva'?-L/2+2.9*sm:cA-(cA-cF)*0.32;
-     man.position.set(w*(st.P.type==='laser'?0.6*sm:VKa?0.84*sm:st.P.type==='v420'?0.74*sm:st.P.type==='feva'?0.64*sm:cw/2+0.13*sm),0.02*sm+dy,zh);man.rotation.set(0,ws*0.62*Math.min(1,Math.abs(w)),0); // schuin, gezicht naar voren-binnen
+     man.rotation.set(0,ws*0.62*Math.min(1,Math.abs(w)),0); // schuin, gezicht naar voren-binnen
      parts.hkF=(parts.hkF||0)+((Math.max(0,((st.hike||0)-0.35)/0.5))-(parts.hkF||0))*0.02;const hk=Math.min(1,parts.hkF)*(1-Math.min(1,Math.abs(1-Math.abs(w))*4)); // uithangen: billen op de rand, benen gestrekt onder de voetband
-     man.position.x+=w*0.22*sm*hk;man.rotation.y*=1-0.55*hk;
+     man.rotation.y*=1-0.55*hk;
      const lean=(10+Math.min(30,st.heel*1.3)+(st.hike||0)*38)*Math.PI/180;const duk=(st.duck!=null&&st.duck>=0)?(view.dk=(view.dk??0)+(st.duck-(view.dk??0))*0.1):Math.pow(Math.max(0,1-Math.abs(w)),0.6); // bij overstag/gijpen: duiken onder de giek door
-     man.position.y-=duk*0.32*sm;man.position.x*=1-0.5*duk; // bukken: naar binnen, laag in de kuip (niet door de zijkant)
+     {const xs=SH[0]+(SH[6]+0.03-SH[0])*hk*(1-duk);man.position.set(w*(xs+(SH[2]-xs)*duk)*sm,(SH[1]+(SH[3]-SH[1])*duk+0.02)*sm,zh)} // zit op het dek, billen op de rand; bukken: laag in de kuip, niet door bodem of zijkant
      spine.position.set(0,0.1*sm,0);spine.rotation.set(-0.08-duk*0.95,0,-ws*lean*(1-duk)); // hangt een beetje buitenboord
      hullG.updateMatrixWorld(true);
-     const toMan=v=>man.worldToLocal(v), hw=(x,y,z)=>toMan(hullG.localToWorld(new T.Vector3(x,y,z)));
+     man.updateMatrixWorld(true);const toMan=v=>man.worldToLocal(v), hw=(x,y,z)=>toMan(hullG.localToWorld(new T.Vector3(x,y,z)));
+     const onFloor=(m,v,S)=>{const h=hullG.worldToLocal(m.localToWorld(v.clone()));h.y=(S[5]+0.05)*sm;h.x=Math.max(-S[4]*sm,Math.min(S[4]*sm,h.x));return m.worldToLocal(hullG.localToWorld(h))};
      // benen: voeten op de kuipbodem, knieën omhoog
      const yF=(-cd/sm+0.04);
-     [-1,1].forEach((sx,i)=>{const fA=new T.Vector3((sx*0.12-ws*0.06)*sm,yF*sm,-0.5*sm),fB=hw(sx*0.09*sm,-cd+0.07*sm+dy,zh+0.62*sm);setLimb(legs[i],new T.Vector3(sx*0.1*sm,0.08*sm,0),fA.lerp(fB,hk*(1-duk)),0.42*sm,0.42*sm,new T.Vector3(0,1,-0.3+0.2*hk))});
-     if(parts.cr){const {man:cm,spine:cs,legs:cl,arms:ca}=parts.cr;cm.position.set(w*(VKa?0.84:st.P.type==='v420'?0.7:0.6)*sm*(1-0.5*duk),0.02*sm+dy-duk*0.28*sm,-L/2+(VKa?3.9:st.P.type==='v420'?2.3:1.95)*sm);cm.rotation.set(0,ws*0.62*Math.min(1,Math.abs(w)),0);
+     [-1,1].forEach((sx,i)=>{const fA=onFloor(man,new T.Vector3((sx*0.12-ws*0.06)*sm,yF*sm,-0.5*sm),SH),fB=hw(sx*0.09*sm,(SH[5]+0.12)*sm,zh+0.62*sm);setLimb(legs[i],new T.Vector3(sx*0.1*sm,0.08*sm,0),fA.lerp(fB,hk*(1-duk)),0.42*sm,0.42*sm,new T.Vector3(0,1,-0.3+0.2*hk))});
+     if(parts.cr){const {man:cm,spine:cs,legs:cl,arms:ca}=parts.cr;cm.position.set(w*(SC_[0]+(SC_[2]-SC_[0])*duk)*sm,(SC_[1]+(SC_[3]-SC_[1])*duk+0.02)*sm,-L/2+(VKa?3.9:st.P.type==='v420'?2.3:1.95)*sm);cm.rotation.set(0,ws*0.62*Math.min(1,Math.abs(w)),0);
        cs.position.set(0,0.1*sm,0);cs.rotation.set(-0.08-duk*0.95,0,-ws*lean*1.05*(1-duk));hullG.updateMatrixWorld(true);const toC=v=>cm.worldToLocal(v);
-       [-1,1].forEach((sx,i)=>setLimb(cl[i],new T.Vector3(sx*0.1*sm,0.08*sm,0),new T.Vector3((sx*0.12-ws*0.06)*sm,yF*sm,-0.5*sm),0.42*sm,0.42*sm,new T.Vector3(0,1,-0.3)));
+       cm.updateMatrixWorld(true);[-1,1].forEach((sx,i)=>setLimb(cl[i],new T.Vector3(sx*0.1*sm,0.08*sm,0),onFloor(cm,new T.Vector3((sx*0.12-ws*0.06)*sm,yF*sm,-0.5*sm),SC_),0.42*sm,0.42*sm,new T.Vector3(0,1,-0.3)));
        const SC=(x,y,z)=>toC(cs.localToWorld(new T.Vector3(x*sm,y*sm,z*sm))),qc=cs.getWorldQuaternion(new T.Quaternion()).premultiply(cm.getWorldQuaternion(new T.Quaternion()).invert()),pl=sx=>new T.Vector3(sx*0.8,-1,0.5).applyQuaternion(qc);
        [-1,1].forEach((sx,i)=>setLimb(ca[i],SC(sx*0.2,0.47,0),SC(sx*0.06-ws*0.06,0.22,-0.3),0.3*sm,0.29*sm,pl(sx)));
        if(parts.trapW){ // 420: bij veel wind staat de bemanning in de trapeze, voeten op de rand, lichaam bijna plat buitenboord
          const want=st.trap&&duk<0.15?1:0;parts.trapF=(parts.trapF||0)+(want-(parts.trapF||0))*0.03;const tf=parts.trapF,tw2=parts.trapW;tw2.visible=tf>0.05;
-         if(tf>0.05){const zc=-L/2+2.25*sm,hip=new T.Vector3(ws*(0.7+0.85*tf)*sm,(0.02+0.38*tf)*sm,zc);cm.position.copy(hip);cm.rotation.set(0,ws*0.62*(1-tf),0);
+         if(tf>0.05){const zc=-L/2+2.25*sm,hip=new T.Vector3(ws*(0.7+0.85*tf)*sm,(0.09+0.31*tf)*sm,zc);cm.position.copy(hip);cm.rotation.set(0,ws*0.62*(1-tf),0);
            cs.rotation.set(-0.08*(1-tf),0,-ws*(lean*1.05*(1-tf)+1.4*tf));hullG.updateMatrixWorld(true);
            const ft=(x,z)=>toC(hullG.localToWorld(new T.Vector3(ws*0.8*sm,0.06*sm,zc+z*sm)));
            [-1,1].forEach((sx,i)=>setLimb(cl[i],new T.Vector3(sx*0.1*sm,0.08*sm,0),ft(0,sx*0.12),0.42*sm,0.42*sm,new T.Vector3(0,1,-0.2)));
@@ -3302,11 +3305,11 @@ if(B3){$('side').style.display='none';for(const i of['side3','s3heel','s3hint','
     const mOn=!mini.hidden,left0=mOn?28+mw:14,room=W-left0-14;let bw=bar.scrollWidth;
     if(bw>room||H<620){bar.classList.add('cmp');tip.classList.add('cmp');bw=bar.scrollWidth}
     const bh=()=>bar.offsetHeight;
-    if(bw<=room){bar.style.left=Math.round(left0+(room-bw)/2)+'px';bar.style.transform='none';mini.style.bottom='14px';
+    if(bw<=room){bar.style.left=Math.round(left0+(room-bw)/2)+'px';bar.style.transform='none';if(!document.body.classList.contains('split'))mini.style.bottom='14px';
       tip.style.left=bar.style.left;tip.style.transform='none';tip.style.width=bw+'px';tip.style.bottom=(14+bh()+8)+'px'}
     else{bar.style.left='50%';bar.style.transform='translateX(-50%)';if(bw>W-28){bar.style.flexWrap='wrap';bar.style.left='14px';bar.style.right='14px';bar.style.transform='none';bar.style.justifyContent='center'}
       tip.style.left='50%';tip.style.transform='translateX(-50%)';tip.style.width=Math.min(W-28,bar.offsetWidth)+'px';tip.style.bottom=(14+bh()+8)+'px';
-      mini.style.bottom=(14+bh()+8+(tip.hidden?0:tip.offsetHeight+8))+'px'}
+      if(!document.body.classList.contains('split'))mini.style.bottom=(14+bh()+8+(tip.hidden?0:tip.offsetHeight+8))+'px'}
     window.__lay={mw,bw,room}};
   addEventListener('resize',hudLayout);setInterval(hudLayout,600);setTimeout(hudLayout,50);
   // 2 spelers: elke helft een eigen knoppenbalk, net als bij 1 speler; één Start-knop onder het kaartje
@@ -3333,10 +3336,11 @@ if(B3){$('side').style.display='none';for(const i of['side3','s3heel','s3hint','
     window.__afd=(S)=>{if(!S||!S.wn)return;let[nx,ny]=S.wn;const l=Math.hypot(nx,ny)||1;nx/=l;ny/=l;const wF=(+$('wdir').value+G.d+360)%360;let best=null,bd=-9;for(const o of [-50,50,-90,90,-135,135]){const h=(wF+o+360)%360,vx=Math.sin(h*D2R),vy=-Math.cos(h*D2R),dd=vx*nx+vy*ny;if(dd>bd){bd=dd;best=h}}S.x+=nx*1.5/K;S.y+=ny*1.5/K;S.hdg=best;S.v=0.6;S.wallT=0;S.hit=0;S.stuckT=0};$('hb_a').onclick=()=>{if(S.moored&&Math.hypot(S.x-34.4,S.y-34.4)<1.6){window.__leaveDock();return}if(S.moored){S.wn=[0,-1];S.moored=false;S.leaveT=6}window.__afd(S);$('hb_a').hidden=true};$('qSkip').onclick=()=>newTask();
     const zst=[1,0.75,0.5,0.25,0],zNext=c=>{let i=zst.findIndex(q=>Math.abs(q-(c??1))<0.01);return zst[(i+1)%zst.length]};
     $('hb_b').onclick=()=>{const o=BOATS[0].S;o.duck=!o.duck};
-    setInterval(()=>{if(!document.body.classList.contains('split'))return;const bs=[0,1].map(i=>document.getElementById('sbar'+i)).filter(sb=>sb&&!sb.hidden);if(!bs.length)return; // beide balken even groot: zelfde schaal voor rood en blauw
-      const sc=Math.min(1,...bs.map(sb=>(innerWidth/2-14)/Math.max(1,sb.offsetWidth))),tf='translateX(-50%) scale('+sc.toFixed(3)+')';bs.forEach(sb=>{if(sb.style.transform!==tf){sb.style.transformOrigin='50% 100%';sb.style.transform=tf}});
+    const SPM={w:0,h:0,iw:0,ih:0};setInterval(()=>{if(!document.body.classList.contains('split')){SPM.w=SPM.h=0;return}const bs=[0,1].map(i=>document.getElementById('sbar'+i)).filter(sb=>sb&&!sb.hidden);if(!bs.length)return; // beide balken even groot: zelfde schaal voor rood en blauw
+      if(SPM.iw!==innerWidth||SPM.ih!==innerHeight){SPM.w=SPM.h=0;SPM.iw=innerWidth;SPM.ih=innerHeight}SPM.w=Math.max(SPM.w,...bs.map(sb=>sb.offsetWidth)); // grootste breedte onthouden: geen verspringen als er een knop bij komt
+      const sc=Math.min(1,(innerWidth/2-14)/Math.max(1,SPM.w)),tf='translateX(-50%) scale('+sc.toFixed(3)+')';bs.forEach(sb=>{if(sb.style.transform!==tf){sb.style.transformOrigin='50% 100%';sb.style.transform=tf}});
       // midden: van onder naar boven balken, toetsenbalk, kaartje, Start; steeds net boven de echte hoogte van de balken
-      const top=Math.min(...bs.map(sb=>sb.getBoundingClientRect().top)),k=document.getElementById('skeyM'),mi=document.getElementById('mini'),hm=document.getElementById('sHome');let y=innerHeight-top+8;
+      const top=Math.min(...bs.map(sb=>sb.getBoundingClientRect().top)),k=document.getElementById('skeyM'),mi=document.getElementById('mini'),hm=document.getElementById('sHome');SPM.h=Math.max(SPM.h,innerHeight-top);let y=SPM.h+8;
       if(k&&!k.hidden){k.style.setProperty('bottom',y+'px','important');y+=k.offsetHeight+8}if(mi&&!mi.hidden){mi.style.setProperty('bottom',y+'px','important');y+=mi.offsetHeight+10}if(hm)hm.style.setProperty('bottom',y+'px','important')},400);
     window.__trap=i=>{const b=BOATS[i];if(!b||!b.P||b.P.type!=='v420')return;b.S.trap=!b.S.trap};$('hb_tr').onclick=()=>window.__trap(0);
     addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.repeat)return;if(two){if(e.code==='ShiftLeft')window.__trap(0);if(e.code==='ShiftRight')window.__trap(1)}else if(e.key.toLowerCase()==='u')window.__trap(0)});
