@@ -183,7 +183,26 @@ body.mob #tpL,body.mob #tpR{bottom:58px}body.mob #tpD{bottom:54px}body.mob #tpU{
 body.mob #tpad button{width:62px;height:62px;font-size:24px}body.mob #tpR{left:calc(max(16px,env(safe-area-inset-left)) + 72px)}body.mob #tpZ{right:calc(max(16px,env(safe-area-inset-right)) + 72px);width:52px!important;height:52px!important}
 body.mob #tipBox{bottom:auto!important;top:8px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;max-width:38vw!important;font-size:11px!important}
 body.mob #hudR{right:calc(max(16px,env(safe-area-inset-right)) + 76px)!important} /* telefoon: Jouw boot naast de schootknoppen, niet erachter */
-body:has(#wedTask:not([hidden])) #made{display:none!important}body.mob #wedTask{transform:translateX(-50%) scale(.72);transform-origin:top center;top:6px}
+body:has(#wedTask:not([hidden])) #made{display:none!important}body.noSch #hb_u,body.noSch #hb_d,body.noSch #tpU,body.noSch #tpD,body.noSch .sbar [data-k=u],body.noSch .sbar [data-k=d]{display:none!important}
+body.noZw #hb_z,body.noZw #tpZ,body.noZw .sbar [data-a=zw]{display:none!important}
+body.noBuk #hb_b,body.noBuk .sbar [data-a=bk]{display:none!important}
+body.noTr #hb_tr,body.noTr .sbar [data-a=tr]{display:none!important}
+#bedPre button.on{background:#2b7fa3;color:#fff}
+body.mob #tpad button{width:58px!important;height:48px!important;border-radius:16px!important;background:rgba(255,255,255,.84)!important;border:2px solid rgba(255,255,255,.75)!important;box-shadow:0 8px 24px rgba(6,30,50,.25)!important;font-size:20px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;bottom:max(6px,env(safe-area-inset-bottom))!important}
+body.mob #tpad button.dn{background:rgba(43,127,163,.9)!important;color:#fff}
+body.mob #tpad button small{font-size:9px!important;margin-top:1px!important}
+body.mob #tpL{left:max(8px,env(safe-area-inset-left))!important}
+body.mob #tpR{left:calc(max(8px,env(safe-area-inset-left)) + 64px)!important}
+body.mob #tpD{right:max(8px,env(safe-area-inset-right))!important}
+body.mob #tpU{right:calc(max(8px,env(safe-area-inset-right)) + 64px)!important}
+body.mob #tpZ{right:calc(max(8px,env(safe-area-inset-right)) + 128px)!important}
+body.mob.noSch #tpZ{right:max(8px,env(safe-area-inset-right))!important}
+body.mob #bar{min-height:48px;box-sizing:border-box;max-width:calc(100vw - 280px)!important}
+body.mob:not(.noZw) #bar{max-width:calc(100vw - 340px)!important}
+body.mob #bar button{min-height:36px!important}
+body.mob #hudR{right:max(16px,env(safe-area-inset-right))!important}
+body.mob #act{bottom:66px!important}
+body.mob #wedTask{transform:translateX(-50%) scale(.72);transform-origin:top center;top:6px}
 </style>
 </head>
 <body>
@@ -262,7 +281,7 @@ body:has(#wedTask:not([hidden])) #made{display:none!important}body.mob #wedTask{
 <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="fok" checked style="width:22px;height:22px"> Met fok</label>
 </div>
 <p class="small" id="zeil"></p><div id="rigW" hidden><label>Zeil van de Laser</label><div class="row" id="rigs"><button data-r="0">ILCA 7 · 7,06 m²</button><button data-r="1">ILCA 6 · 5,76 m²</button><button data-r="2">ILCA 4 · 4,7 m²</button></div><p class="small">Echte Laser-zeilers kiezen een kleiner zeil bij harde wind, of als ze lichter zijn.</p></div>
-<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="zelf" checked style="width:22px;height:22px"> Zelf de schoot bedienen</label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="bukZelf" checked style="width:22px;height:22px"> Zelf bukken bij overstag en gijpen (toets B)</label>
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="zelf" checked style="width:22px;height:22px"> Zelf de schoot bedienen (▲ ▼)</label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="zwZelf" checked style="width:22px;height:22px"> Zelf het zwaard bedienen (toets Z)</label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="bukZelf" checked style="width:22px;height:22px"> Zelf bukken bij overstag en gijpen (toets B)</label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="trZelf" checked style="width:22px;height:22px"> Zelf in de trapeze hangen, bij de 420 (toets U)</label>
 <p class="small">↑ = aantrekken, ↓ = vieren. Uit = het zeil staat vanzelf goed.</p>
 <div class="row"><button id="reset">Terug naar mijn ontwerp</button></div>
 </div>
@@ -396,7 +415,7 @@ const COL=['#e4572e','#3a86ff'], NAME=['Rood','Blauw'];
 const mkBoat=(i)=>({P:{...DEF},S:{x:26,y:20+i*-3,hdg:60,v:0,heel:0,lw:0,side:1,capT:0,twa:0,te:0,cb:1},C:{on:false,pts:[],next:0,t:0,best:null,last:null},trim:40,best:0,maxHeel:0,steer:0});
 const BOATS=[mkBoat(0),mkBoat(1)];window.ZS={get S(){return BOATS[0].S},get P(){return P},get paused(){return paused},get SND(){return SND}};window.__B0S=BOATS[0].S;
 const active=()=>two?BOATS:[BOATS[0]];
-const bukOn=()=>{const c=document.getElementById('bukZelf');return !!(c&&c.checked)};
+const bukOn=()=>{const c=document.getElementById('bukZelf');return !!(c&&c.checked)};const zwOn=()=>{const c=document.getElementById('zwZelf');return !c||c.checked};const trOn=()=>{const c=document.getElementById('trZelf');return !c||c.checked};
 function use(b){P=b.P;S=b.S;C=b.C;trimSet=b.trim;best=b.best;maxHeel=b.maxHeel;steer=b.steer}
 function keep(b){b.trim=trimSet;b.best=best;b.maxHeel=maxHeel}
 const G={m:1,d:0,tgt:1,timer:5,T:0};
@@ -873,6 +892,7 @@ function heelFor(Fh){
 }
 
 function step(dt){if(P&&P.type==='valk')S.cb=1; // kielboot: vaste kiel
+  else if(isOpti()&&!zwOn())S.cb=(S.cb??1)+(idealCB(S.twa||0)-(S.cb??1))*Math.min(1,dt*1.2); // zwaard vanzelf goed
   S.lu=luwte(S.x,S.y,S);const Vw=+$('wsp').value*G.m*S.lu, wFrom=(+$('wdir').value+G.d+360)%360;
   const diff=norm(wFrom-S.hdg); const twa=Math.abs(diff); S.twa=twa;
   {const nsd=diff>=0?-1:1;if(S.side&&nsd!==S.side&&S.capT<=0&&$('zelf').checked){const ov=twa<90,ts=Math.min(trimSet,S.trMin??trimSet);
@@ -881,9 +901,9 @@ function step(dt){if(P&&P.type==='valk')S.cb=1; // kielboot: vaste kiel
    S.sideT=(S.side&&nsd!==S.side)?0:(S.sideT||0)+dt;
    if(S.side&&nsd!==S.side&&S.capT<=0&&bukOn()&&!S.duck&&!S.moored){S.bonk=2;S.v*=0.6; // giek tegen je hoofd: vaart kwijt, even niet sturen
      if(S.man){if(S.man.ok&&BL.on){BL.mOk--;BL.mBad++}S.man.ok=false;S.man.bonk=true}else{S.man={k:twa<90?'overstag':'gijp',ok:false,t:4,bonk:true};if(BL.on)BL.mBad++}}
-   if(S.side&&nsd!==S.side)S.trap=false;S.side=nsd} // kant van het zeil (links -1); bij overstag haakt de bemanning los
+   if(S.side&&nsd!==S.side){S.trap=false;S.trapT=3}S.side=nsd} // kant van het zeil (links -1); bij overstag haakt de bemanning los
   S.trMin=Math.min(trimSet,(S.trMin??trimSet)+dt*12); // laagste schootstand van de laatste paar seconden
-  if(S.man){S.man.t-=dt;if(S.man.t<=0)S.man=null}if(P.type!=='v420')S.trap=false;S.trapF=(S.trapF||0)+((S.trap?1:0)-(S.trapF||0))*Math.min(1,dt*0.9);reefInit();{const R0=REEF[P.type];if(R0){const tf=R0.f[S.reef],tr=R0.r[S.reef],sp=P.type==='laser'?1:dt/4;S.rf+=Math.max(-sp,Math.min(sp,tf-S.rf));S.rr+=(tr-S.rr)*Math.min(1,P.type==='laser'?1:dt*1.2)}}
+  if(S.man){S.man.t-=dt;if(S.man.t<=0)S.man=null}if(P.type!=='v420')S.trap=false;else if(!trOn()){S.trapT=Math.max(0,(S.trapT||0)-dt);if(S.trapT<=0){if(!S.trap&&(S.hike||0)>0.97)S.trap=true;else if(S.trap&&(S.hike||0)<0.55)S.trap=false}} // trapeze vanzelf bij veel windS.trapF=(S.trapF||0)+((S.trap?1:0)-(S.trapF||0))*Math.min(1,dt*0.9);reefInit();{const R0=REEF[P.type];if(R0){const tf=R0.f[S.reef],tr=R0.r[S.reef],sp=P.type==='laser'?1:dt/4;S.rf+=Math.max(-sp,Math.min(sp,tf-S.rf));S.rr+=(tr-S.rr)*Math.min(1,P.type==='laser'?1:dt*1.2)}}
   const A=area(), Aeff=A.main+A.fok*1.15, q=0.5*1.2*Vw*Vw;
   const start=P.fok?30:36;
   let cD=twa<start?-0.08:twa<45?lerp(twa,start,45,0.1,0.6):twa<100?lerp(twa,45,100,0.6,1):lerp(twa,100,180,1,0.75);
@@ -1240,7 +1260,7 @@ uniform float uRef,uOn,uT,uU,uHs,uLam,uA0,uSmF,uBV,uBL,uBB,uBS,uRip,uMH;uniform 
     const sph=(r,m,x,y,z,sx=1,sy=1,sz=1,par=spine)=>{const o=new T.Mesh(new T.SphereGeometry(r*sm,22,16),m);o.position.set(x*sm,y*sm,z*sm);o.scale.set(sx,sy,sz);return add(o,par)};
     const lathe=(prof,m,y0,sz)=>{const g=new T.LatheGeometry(prof.map(([r,y])=>new T.Vector2(r*sm,y*sm)),28);const o=new T.Mesh(g,m);o.position.y=y0*sm;o.scale.z=sz;return add(o)};
     // heupen en zitvlak
-    sph(0.13,pants,0,0.1,0.0,1.0,0.62,0.78,man);for(const bx of[-1,1])sph(0.078,pants,bx*0.068,0.072,0.045,1.0,0.8,1.0,man); // bekken + billen
+    sph(0.14,pants,0,0.09,0.005,1.0,0.6,0.86,man);for(const bx of[-1,1])sph(0.075,pants,bx*0.06,0.08,0.03,1.1,0.72,0.72,man); // bekken + platte billen, half erin
     // romp: getailleerd lijf (shirt) en een zwemvest eroverheen
     lathe([[0.001,0.0],[0.14,0.0],[0.155,0.06],[0.145,0.18],[0.165,0.32],[0.18,0.42],[0.15,0.48],[0.06,0.52],[0.001,0.53]],shirt,0.02,0.62);
     lathe([[0.155,0],[0.17,0.04],[0.165,0.14],[0.18,0.24],[0.19,0.31],[0.168,0.36],[0.15,0.37]],vest,0.1,0.72);
@@ -3327,9 +3347,17 @@ if(B3){$('side').style.display='none';for(const i of['side3','s3heel','s3hint','
   $('hb_p').onclick=()=>$('pause').click();setInterval(()=>{const on=paused&&$('startO').hidden&&$('dipO').hidden;$('hb_p').classList.toggle('on',on);$('hb_p').textContent=on?'▶ Verder':'⏸ Pauze'},200);
   { // instellingen-la in tabbladen
     const M=document.querySelector('main'),cd=e=>e.closest('.card'),mk=h=>{const d=document.createElement('div');d.className='card';d.innerHTML='<h2>'+h+'</h2>';return d};
-    const zc=mk('Zeil en zwaard'),zl=$('zelf').closest('label');zc.append(zl,zl.nextElementSibling);
+    const zc=mk('Bediening'),zl=$('zelf').closest('label'),zl2=zl.nextElementSibling,zl3=zl2.nextElementSibling,zl4=zl3.nextElementSibling;
+     zc.insertAdjacentHTML('beforeend','<p class="small">Wat doe je zelf, en wat gaat vanzelf? Sturen doe je altijd zelf.</p><div class="row" id="bedPre"><button data-p="0">Makkelijk: alleen sturen</button><button data-p="1">Sturen + schoot</button><button data-p="2">Alles zelf</button></div>');zc.append(zl,zl2,zl3,zl4);
     zc.insertAdjacentHTML('beforeend','<div hidden><label for="zwS">Zwaard omlaag <output id="ozw"></output></label><input type="range" id="zwS" min="0" max="100" step="5" value="100"></div><p class="small">Zwaard: toets Z of de knop ⇕ Zwaard. Aan de wind omlaag, voor de wind bijna omhoog.</p>');
-    const zS=zc.querySelector('#zwS'),zO=zc.querySelector('#ozw');const setZ=v=>{v=Math.max(0,Math.min(1,v));if(S)S.cb=v;zS.value=Math.round(v*100);zO.textContent=Math.round(v*100)+'%';hudT=0};
+    {const qI=id=>zc.querySelector('#'+id)||document.getElementById(id),IDS=['zelf','zwZelf','bukZelf','trZelf'],PRE=[[0,0,0,0],[1,0,0,0],[1,1,1,1]];let bs=null;try{bs=JSON.parse(localStorage.getItem('zsBed'))}catch(e){}
+      if(!bs||typeof bs!=='object')bs=PHONE?{zelf:1,zwZelf:0,bukZelf:0,trZelf:0}:{zelf:1,zwZelf:1,bukZelf:1,trZelf:1}; // telefoon: makkelijk (sturen + schoot), pc: alles zelf
+      IDS.forEach(id=>{qI(id).checked=!!bs[id]});
+      const ap=()=>{const v=IDS.map(id=>qI(id).checked?1:0),B=document.body;B.classList.toggle('noSch',!v[0]);B.classList.toggle('noZw',!v[1]);B.classList.toggle('noBuk',!v[2]);B.classList.toggle('noTr',!v[3]);
+        zc.querySelectorAll('#bedPre button').forEach(b=>b.classList.toggle('on',PRE[+b.dataset.p].join()===v.join()));try{localStorage.setItem('zsBed',JSON.stringify(Object.fromEntries(IDS.map((id,i)=>[id,v[i]]))))}catch(e){}if(window.__grpFix)window.__grpFix()};
+      IDS.forEach(id=>qI(id).addEventListener('change',ap));zc.querySelectorAll('#bedPre button').forEach(b=>b.onclick=()=>{PRE[+b.dataset.p].forEach((x,i)=>{qI(IDS[i]).checked=!!x});ap()});ap();
+      window.__grpFix=()=>{document.querySelectorAll('#bar .grp,.sbar .grp').forEach(g=>{const vis=[...g.querySelectorAll('button')].some(b=>!b.hidden&&getComputedStyle(b).display!=='none');g.style.display=vis?'':'none';const sp=g.previousElementSibling;if(sp&&sp.classList.contains('sep'))sp.style.display=vis?'':'none'})};setInterval(window.__grpFix,600)}
+     const zS=zc.querySelector('#zwS'),zO=zc.querySelector('#ozw');const setZ=v=>{v=Math.max(0,Math.min(1,v));if(S)S.cb=v;zS.value=Math.round(v*100);zO.textContent=Math.round(v*100)+'%';hudT=0};
     zS.oninput=e=>setZ(+e.target.value/100);setZ(1);
     const qGo=on=>{Q.on=on;$('hb_q').classList.toggle('on',on);const qb2=document.getElementById('qBtn2');if(qb2)qb2.textContent=on?'Stop opdrachten':'Start opdrachten';if(on)newTask();showQ()};
     $('hb_q').onclick=()=>qGo(!Q.on);
