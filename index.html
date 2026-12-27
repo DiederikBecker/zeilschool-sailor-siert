@@ -175,6 +175,13 @@ body.mob.portrait:not(.rotOk) #rotO{display:flex;position:fixed;inset:0;z-index:
 #wedO{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(20,40,55,.35)}#wedO[hidden]{display:none}#wedO .dip{width:440px;padding:22px 26px 18px;text-align:center}#wedO h2{margin:2px 0 4px;font-size:28px}#wedO p{margin:2px 0 10px;color:#5b6b78}
 #wedO .row{display:flex;gap:10px;justify-content:center;margin-top:14px}#wedO .row button{padding:9px 16px;border-radius:12px;border:0;font:inherit;font-weight:700;background:#0d2b3e;color:#fff;cursor:pointer}#wedO .row button+button{background:#e3f1f7;color:#0d2b3e}
 #wedTab{width:100%;border-collapse:collapse;text-align:left;font-size:15px}#wedTab td{padding:7px 6px;border-top:1px solid #e3ebf0}#wedTab td.c{font-weight:800;width:34px;text-align:center}#wedTab td.t{text-align:right;font-weight:700}#wedTab tr.me{background:#fff6e0}#wedTab small{color:#5b6b78;font-weight:600}
+/* telefoon: knoppenbalk op 1 rij, minder knoppen, stuurknoppen erboven, tips bovenin */
+body.mob #hb_m,body.mob #hb_f,body.mob #hb_snd{display:none!important}
+body.mob #bar{flex-wrap:nowrap!important;max-width:calc(100vw - 16px);bottom:max(6px,env(safe-area-inset-bottom))!important}body.mob #bar *{flex-wrap:nowrap!important}
+body.mob #bar button{font-size:11px!important;padding:5px 7px!important;white-space:nowrap}
+body.mob #tpL,body.mob #tpR{bottom:58px}body.mob #tpD{bottom:54px}body.mob #tpU{bottom:124px}body.mob #tpZ{bottom:64px}
+body.mob #tpad button{width:62px;height:62px;font-size:24px}body.mob #tpR{left:calc(max(16px,env(safe-area-inset-left)) + 72px)}body.mob #tpZ{right:calc(max(16px,env(safe-area-inset-right)) + 72px);width:52px!important;height:52px!important}
+body.mob #tipBox{bottom:auto!important;top:8px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;max-width:44vw!important;font-size:11px!important}
 body:has(#wedTask:not([hidden])) #made{display:none!important}body.mob #wedTask{transform:translateX(-50%) scale(.72);transform-origin:top center;top:6px}
 </style>
 </head>
@@ -3374,7 +3381,7 @@ if(B3){$('side').style.display='none';for(const i of['side3','s3heel','s3hint','
     const CN={mee:'Meevaren',boven:'Van boven',kant:'Vanaf de kant'},CO=['mee','boven','kant'],cb=[...$('cams').children];
     const setC=m=>{B3.view.setMode(m);cb.forEach(b=>b.classList.toggle('on',b.dataset.c===m));$('hb_c').textContent='🎥 '+CN[m];try{localStorage.setItem('zsCam2',m)}catch(e){}};
     cb.forEach(b=>b.onclick=()=>setC(b.dataset.c));$('hb_c').onclick=()=>setC(CO[(CO.indexOf(B3.view.mode)+1)%3]);
-    let cm='kant';try{cm=localStorage.getItem('zsCam2')||'kant'}catch(e){}B3.view.mode=CN[cm]?cm:'kant';setC(B3.view.mode);
+    let cm='kant';try{cm=localStorage.getItem('zsCam2')||'mee'}catch(e){}B3.view.mode=CN[cm]?cm:'mee';setC(B3.view.mode);
     {const fo=$('fotoO'),wasP={v:false};
      window.__snapDone=url=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);
        const fs=Math.max(14,Math.round(im.height*0.026));g.font='600 '+fs+'px "Euclid Circular B",system-ui,sans-serif';g.textAlign='right';g.textBaseline='bottom';g.fillStyle='rgba(0,0,0,.35)';g.fillText('Zeilschool Sailor Siert',im.width-fs*0.8+1,im.height-fs*0.6+1);g.fillStyle='rgba(255,255,255,.92)';g.fillText('Zeilschool Sailor Siert',im.width-fs*0.8,im.height-fs*0.6);
