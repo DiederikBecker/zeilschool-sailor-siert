@@ -4,6 +4,8 @@ Een 3D-zeilsimulator om te leren zeilen, gemaakt door **Siert** (december 2026).
 
 **Spelen:** open het spel in je browser via GitHub Pages (zie de link bij *About* rechtsboven), of download `index.html` en open die in Chrome, Safari, Edge of Firefox.
 
+**Promofilm:** [promo/zeilschool-sailor-siert-promo.mp4](promo/zeilschool-sailor-siert-promo.mp4)
+
 ## Wat zit erin
 - Echte boten met echte maten: Optimist, Laser (ILCA 7/6/4), RS Feva, 420 (met trapeze) en Valk (reven).
 - Natuurkunde voor wind, zeilstand, zwaard, helling, luwte en windvlagen.
