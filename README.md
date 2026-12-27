@@ -22,4 +22,4 @@ Heb je het gespeeld? We horen graag wat je ervan vindt: wat leuk is, wat niet kl
 - Zeil je zelf of geef je les? Juist dan zijn je tips heel welkom.
 
 ## Licentie
-© 2026 Siert. [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.nl): je mag het delen en aanpassen, met de naam van Siert erbij en niet om er geld mee te verdienen. Zie [LICENSE.md](LICENSE.md).
+© 2026 Siert. [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.nl): je mag het spel delen zoals het is, met de naam van Siert erbij. Niet aanpassen en niet om er geld mee te verdienen. Zie [LICENSE.md](LICENSE.md).
