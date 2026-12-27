@@ -3479,7 +3479,7 @@ setInterval(()=>{try{if(!window.ZS||ZS.paused)return;const S=ZS.S,ty=(ZS.P&&ZS.P
 <script>
 // beeld snel / mooi (Instellingen › Weergave); onthouden op deze computer
 (function(){const go=()=>{const B=window.__B3get&&window.__B3get();const s=$i=>document.getElementById($i),sn=s('bldSnel'),mo=s('bldMooi');if(!sn||!B){setTimeout(go,400);return}
-  let k='snel';try{k=localStorage.getItem('zsBeeld')||'snel'}catch(e){}if(matchMedia('(pointer:coarse)').matches&&!matchMedia('(pointer:fine)').matches)k='snel'; // telefoon begint altijd in Snel
+  let k='mooi';try{k=localStorage.getItem('zsBeeld')||'mooi'}catch(e){}if(matchMedia('(pointer:coarse)').matches&&!matchMedia('(pointer:fine)').matches)k='snel'; // telefoon begint altijd in Snel
   const set=v=>{k=v;try{localStorage.setItem('zsBeeld',v)}catch(e){}sn.classList.toggle('on',v==='snel');mo.classList.toggle('on',v==='mooi');B.view.setHQ(v==='mooi')};
   sn.onclick=()=>set('snel');mo.onclick=()=>set('mooi');set(k)};go()})();
 </script>
