@@ -172,6 +172,9 @@ body.mob.portrait:not(.rotOk) #rotO{display:flex;position:fixed;inset:0;z-index:
 #rotO div{font-size:64px;margin-bottom:12px;animation:rotP 2.4s ease-in-out infinite}@keyframes rotP{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 #wedTask{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:30;padding:8px 16px;font-size:14px;font-weight:700;color:#0c2a43;border-radius:14px;text-align:center;max-width:52vw}#wedTask[hidden]{display:none}#wedTask small{display:block;font-weight:600;color:#5b6b78;font-size:12px;margin-top:2px}#wedTask small b{color:#0c2a43}
 #wedTask .wfl{display:inline-flex;gap:4px;vertical-align:-3px;margin-left:6px}
+#cerO{position:fixed;left:0;right:0;top:18px;z-index:61;display:flex;justify-content:center;pointer-events:none}#cerO[hidden]{display:none}#cerO .glass{pointer-events:auto;display:flex;gap:14px;align-items:center;padding:10px 18px;border-radius:16px;font-size:18px}#cerO button{border:0;border-radius:10px;padding:6px 12px;font:inherit;font-size:14px;background:#e8f1f6;color:#0d2b3e;cursor:pointer}
+body.cine #hudL,body.cine #hudR,body.cine #hudS,body.cine #tipBox,body.cine #mini,body.cine #act,body.cine #bar,body.cine #wedTask,body.cine #tpad,body.cine #tpL,body.cine #tpR,body.cine #tpU,body.cine #tpD,body.cine #tpZ,body.cine #sbar0,body.cine #sbar1,body.cine #mzm{display:none!important}
+#wedS h3{margin:12px 0 4px;font-size:15px}#wedS table{margin:0 auto}
 #wedO{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(20,40,55,.35)}#wedO[hidden]{display:none}#wedO .dip{width:440px;padding:22px 26px 18px;text-align:center}#wedO h2{margin:2px 0 4px;font-size:28px}#wedO p{margin:2px 0 10px;color:#5b6b78}
 #wedO .row{display:flex;gap:10px;justify-content:center;margin-top:14px}#wedO .row button{padding:9px 16px;border-radius:12px;border:0;font:inherit;font-weight:700;background:#0d2b3e;color:#fff;cursor:pointer}#wedO .row button+button{background:#e3f1f7;color:#0d2b3e}
 #wedTab{width:100%;border-collapse:collapse;text-align:left;font-size:15px}#wedTab td{padding:7px 6px;border-top:1px solid #e3ebf0}#wedTab td.c{font-weight:800;width:34px;text-align:center}#wedTab td.t{text-align:right;font-weight:700}#wedTab tr.me{background:#fff6e0}#wedTab small{color:#5b6b78;font-weight:600}
@@ -316,7 +319,7 @@ body.mob #wedTask{transform:translateX(-50%) scale(.72);transform-origin:top cen
 <div id="mini" class="glass" hidden></div><div id="tpad"><button id="tpL">◀</button><button id="tpR">▶</button><button id="tpU">▲<small>strak</small></button><button id="tpD">▼<small>vieren</small></button><button id="tpZ">⇕<small>zwaard</small></button></div><div id="rotO"><div>📱</div>Draai je telefoon een kwartslag.<br>Zeilen gaat het best met een liggend scherm.<button id="rotGo" style="margin-top:22px;padding:10px 18px;border-radius:12px;border:0;font:700 15px Euclid Circular B,Nunito,sans-serif;background:#fff;color:#0d2b3e">Toch rechtop spelen</button></div>
 <div id="startO"><div class="sc glass">
 <div class="stHead"><img id="stLogo" alt=""><div><h1>Zeilschool Sailor Siert</h1><p class="sub">Leer zeilen met Sailor Siert.</p><div class="stMade">Made by Siert, december 2026 · © Siert · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.nl" target="_blank" rel="noopener license" style="color:inherit">CC BY-NC-ND 4.0</a></div></div><label class="stNm">Jouw naam<input id="stNaam" maxlength="16" placeholder="Typ je naam" autocomplete="off"></label></div><p class="mobOnly">Links stuur je met ◀ ▶, rechts trek je je schoot aan (▲) of vier je hem (▼). ⇕ is je zwaard.</p>
-<div class="cols"><div class="cL"><h3>Hoeveel spelers?</h3><div class="seg" id="stPl"><button data-v="1" class="on">👤 1 speler<small>jij alleen, met opleiding en opdrachten</small></button><button data-v="2">👥 2 spelers<small>samen racen, gesplitst scherm</small></button></div><h3 id="stMh">Wat ga je doen?</h3><div class="seg" id="stMode"><button data-v="vrij" class="on">Vrij zeilen<small>lekker varen</small></button><button data-v="opdr">Opdrachten<small>punten verdienen</small></button><button data-v="rond">Rondje<small>op tijd om de boeien</small></button><button data-v="wed">Wedstrijd<small>startlijn, baan en finish</small></button><button data-v="blind">Blind zeilen<small>zonder tips, met cijfer</small></button><button data-v="twee">2 spelers<small>race samen</small></button><button data-v="opl">Zeilopleiding<small id="stOplS">lessen en diploma</small></button><a id="stReset" href="#" role="button" title="Zeilopleiding opnieuw beginnen: je diploma's worden gewist" hidden>↺ Zeilopleiding resetten</a></div>
+<div class="cols"><div class="cL"><h3>Hoeveel spelers?</h3><div class="seg" id="stPl"><button data-v="1" class="on">👤 1 speler<small>jij alleen, met opleiding en opdrachten</small></button><button data-v="2">👥 2 spelers<small>samen racen, gesplitst scherm</small></button></div><h3 id="stMh">Wat ga je doen?</h3><div class="seg" id="stMode"><button data-v="vrij" class="on">Vrij zeilen<small>lekker varen</small></button><button data-v="opdr">Opdrachten<small>punten verdienen</small></button><button data-v="rond">Rondje<small>op tijd om de boeien</small></button><button data-v="wed">Wedstrijd<small>startlijn, baan en finish</small></button><button data-v="seiz">Seizoen<small>5 wedstrijden, win de beker</small></button><button data-v="blind">Blind zeilen<small>zonder tips, met cijfer</small></button><button data-v="twee">2 spelers<small>race samen</small></button><button data-v="opl">Zeilopleiding<small id="stOplS">lessen en diploma</small></button><a id="stReset" href="#" role="button" title="Zeilopleiding opnieuw beginnen: je diploma's worden gewist" hidden>↺ Zeilopleiding resetten</a></div>
 <div id="st2Tw" hidden><h3>Soort race</h3><div class="seg" id="st2T"><button data-v="opdr" class="on">Opdrachten<small>boeien ronden en aanmeren</small></button><button data-v="wed">Wedstrijd<small>startlijn, baan en finish</small></button></div></div><div id="stWedw" hidden><h3>Aftellen voor de start</h3><div class="seg" id="stWedT"><button data-v="snel">Snel<small>30 seconden</small></button><button data-v="kort" class="on">Kort<small>1 minuut</small></button><button data-v="echt">Echt<small>5 minuten, zoals bij wedstrijden</small></button></div><h3>Baan</h3><div class="seg" id="stBaan"><button data-v="wl" class="on">Op en neer<small>2 boeien</small></button><button data-v="tri">Driehoek<small>3 boeien</small></button><button data-v="trap">Trapezium<small>3 boeien, 4 stukken</small></button><button data-v="lang">Om de eilanden<small>lange baan</small></button></div><div id="stTegw" hidden><h3>Andere bootjes</h3><div class="seg" id="stTeg"><button data-v="ja" class="on">Doen mee<small>3 andere bootjes</small></button><button data-v="nee">Niet mee<small>alleen rood en blauw</small></button></div></div></div></div><div class="cR"><h3 id="stB1h">Boot</h3><div class="seg" id="stBoat"><button data-v="opti" class="on"><svg class="bt" viewBox="0 0 50 56" width="50" height="56" aria-hidden="true"><path d="M0 51 H50" stroke="#8fc3dc" stroke-width="1.5"/><path d="M15 45 H34 L32.5 51 H17 Z" fill="#fff" stroke="#0d2b3e" stroke-width=".8"/><path d="M15 45 H34" stroke="#e0533d" stroke-width="1.6"/><path d="M29 45 V27" stroke="#6b7680" stroke-width="1"/><path d="M28.6 43.5 L28.6 29.5 L18 25.5 L15.5 43.5 Z" fill="#f4f6f8" stroke="#0d2b3e" stroke-width=".6"/><path d="M28.6 43 L18 25.6" stroke="#6b7680" stroke-width=".6"/></svg>Optimist<small>2,36 m, beginners</small></button><button data-v="laser"><svg class="bt" viewBox="0 0 50 56" width="50" height="56" aria-hidden="true"><path d="M0 51 H50" stroke="#8fc3dc" stroke-width="1.5"/><path d="M5 46 Q22 44.5 39 45 L37 50 Q20 51 8 50 Z" fill="#fff" stroke="#0d2b3e" stroke-width=".8"/><path d="M5 46 Q22 44.5 39 45" stroke="#e0533d" stroke-width="1.4" fill="none"/><path d="M31 45 V2" stroke="#6b7680" stroke-width="1"/><path d="M30.6 43.5 L30.6 3 Q22 22 11 43 Z" fill="#f4f6f8" stroke="#0d2b3e" stroke-width=".6"/></svg>Laser<small>4,2 m, snel</small></button><button data-v="feva"><svg class="bt" viewBox="0 0 50 56" width="50" height="56" aria-hidden="true"><path d="M0 51 H50" stroke="#8fc3dc" stroke-width="1.5"/><path d="M8 46 Q24 44.5 37 45 L35 50 Q20 51 10 50 Z" fill="#fff" stroke="#0d2b3e" stroke-width=".8"/><path d="M8 46 Q24 44.5 37 45" stroke="#e0533d" stroke-width="1.4" fill="none"/><path d="M25.5 45 V6" stroke="#6b7680" stroke-width="1"/><path d="M25.1 43.5 L25.1 7 Q19 24 11 43 Z" fill="#f4f6f8" stroke="#0d2b3e" stroke-width=".6"/><path d="M36.5 44.5 L26.3 17 L27.5 43.5 Z" fill="#f4f6f8" stroke="#0d2b3e" stroke-width=".6"/></svg>RS Feva<small>3,6 m, met fok</small></button><button data-v="v420"><svg class="bt" viewBox="0 0 50 56" width="50" height="56" aria-hidden="true"><path d="M0 51 H50" stroke="#8fc3dc" stroke-width="1.5"/><path d="M5 45.5 Q23 44 40 44.2 L38 50 Q20 51.2 7 50 Z" fill="#fff" stroke="#0d2b3e" stroke-width=".8"/><path d="M5 45.5 Q23 44 40 44.2" stroke="#2a6fb0" stroke-width="1.4" fill="none"/><path d="M27 44.5 V3" stroke="#6b7680" stroke-width="1"/><path d="M26.6 43 L26.6 4 Q19.5 22 10 43 Z" fill="#f4f6f8" stroke="#0d2b3e" stroke-width=".6"/><path d="M39.3 44 L27.6 12 L29.5 43 Z" fill="#f4f6f8" stroke="#0d2b3e" stroke-width=".6"/></svg>420<small>4,2 m, spinnaker</small></button><button data-v="valk"><svg class="bt" viewBox="0 0 50 56" width="50" height="56" aria-hidden="true"><path d="M0 51 H50" stroke="#8fc3dc" stroke-width="1.5"/><path d="M3 43.6 Q24 43 46 42 L41.5 50.2 Q22 51.6 6.5 50.2 Z" fill="#fff" stroke="#0d2b3e" stroke-width=".8"/><path d="M3 43.6 Q24 43 46 42" stroke="#9a6a3e" stroke-width="1.4" fill="none"/><path d="M21 50.6 h8 l-1 3.4 h-6 Z" fill="#3a3f44"/><path d="M31 43 V9" stroke="#6b7680" stroke-width="1.1"/><path d="M30.5 40.5 L30.5 23 L15 3.5 L8 40.5 Z" fill="#f4f6f8" stroke="#0d2b3e" stroke-width=".6"/><path d="M30.5 23 L15 3.5" stroke="#6b7680" stroke-width="1.1"/><path d="M44 42 L31.6 12 L33.5 41.5 Z" fill="#f4f6f8" stroke="#0d2b3e" stroke-width=".6"/></svg>Valk<small>6,5 m, kielboot</small></button></div><div id="stB2w" hidden><h3><span style="color:#3a86ff">●</span> Boot speler 2 (blauw · pijltjes)</h3><div class="seg" id="stBoat2"><button data-v="opti" class="on"><svg class="bt" viewBox="0 0 50 56" width="50" height="56" aria-hidden="true"><path d="M0 51 H50" stroke="#8fc3dc" stroke-width="1.5"/><path d="M15 45 H34 L32.5 51 H17 Z" fill="#fff" stroke="#0d2b3e" stroke-width=".8"/><path d="M15 45 H34" stroke="#e0533d" stroke-width="1.6"/><path d="M29 45 V27" stroke="#6b7680" stroke-width="1"/><path d="M28.6 43.5 L28.6 29.5 L18 25.5 L15.5 43.5 Z" fill="#f4f6f8" stroke="#0d2b3e" stroke-width=".6"/><path d="M28.6 43 L18 25.6" stroke="#6b7680" stroke-width=".6"/></svg>Optimist<small>2,36 m, beginners</small></button><button data-v="laser"><svg class="bt" viewBox="0 0 50 56" width="50" height="56" aria-hidden="true"><path d="M0 51 H50" stroke="#8fc3dc" stroke-width="1.5"/><path d="M5 46 Q22 44.5 39 45 L37 50 Q20 51 8 50 Z" fill="#fff" stroke="#0d2b3e" stroke-width=".8"/><path d="M5 46 Q22 44.5 39 45" stroke="#e0533d" stroke-width="1.4" fill="none"/><path d="M31 45 V2" stroke="#6b7680" stroke-width="1"/><path d="M30.6 43.5 L30.6 3 Q22 22 11 43 Z" fill="#f4f6f8" stroke="#0d2b3e" stroke-width=".6"/></svg>Laser<small>4,2 m, snel</small></button><button data-v="feva"><svg class="bt" viewBox="0 0 50 56" width="50" height="56" aria-hidden="true"><path d="M0 51 H50" stroke="#8fc3dc" stroke-width="1.5"/><path d="M8 46 Q24 44.5 37 45 L35 50 Q20 51 10 50 Z" fill="#fff" stroke="#0d2b3e" stroke-width=".8"/><path d="M8 46 Q24 44.5 37 45" stroke="#e0533d" stroke-width="1.4" fill="none"/><path d="M25.5 45 V6" stroke="#6b7680" stroke-width="1"/><path d="M25.1 43.5 L25.1 7 Q19 24 11 43 Z" fill="#f4f6f8" stroke="#0d2b3e" stroke-width=".6"/><path d="M36.5 44.5 L26.3 17 L27.5 43.5 Z" fill="#f4f6f8" stroke="#0d2b3e" stroke-width=".6"/></svg>RS Feva<small>3,6 m, met fok</small></button><button data-v="v420"><svg class="bt" viewBox="0 0 50 56" width="50" height="56" aria-hidden="true"><path d="M0 51 H50" stroke="#8fc3dc" stroke-width="1.5"/><path d="M5 45.5 Q23 44 40 44.2 L38 50 Q20 51.2 7 50 Z" fill="#fff" stroke="#0d2b3e" stroke-width=".8"/><path d="M5 45.5 Q23 44 40 44.2" stroke="#2a6fb0" stroke-width="1.4" fill="none"/><path d="M27 44.5 V3" stroke="#6b7680" stroke-width="1"/><path d="M26.6 43 L26.6 4 Q19.5 22 10 43 Z" fill="#f4f6f8" stroke="#0d2b3e" stroke-width=".6"/><path d="M39.3 44 L27.6 12 L29.5 43 Z" fill="#f4f6f8" stroke="#0d2b3e" stroke-width=".6"/></svg>420<small>4,2 m, spinnaker</small></button><button data-v="valk"><svg class="bt" viewBox="0 0 50 56" width="50" height="56" aria-hidden="true"><path d="M0 51 H50" stroke="#8fc3dc" stroke-width="1.5"/><path d="M3 43.6 Q24 43 46 42 L41.5 50.2 Q22 51.6 6.5 50.2 Z" fill="#fff" stroke="#0d2b3e" stroke-width=".8"/><path d="M3 43.6 Q24 43 46 42" stroke="#9a6a3e" stroke-width="1.4" fill="none"/><path d="M21 50.6 h8 l-1 3.4 h-6 Z" fill="#3a3f44"/><path d="M31 43 V9" stroke="#6b7680" stroke-width="1.1"/><path d="M30.5 40.5 L30.5 23 L15 3.5 L8 40.5 Z" fill="#f4f6f8" stroke="#0d2b3e" stroke-width=".6"/><path d="M30.5 23 L15 3.5" stroke="#6b7680" stroke-width="1.1"/><path d="M44 42 L31.6 12 L33.5 41.5 Z" fill="#f4f6f8" stroke="#0d2b3e" stroke-width=".6"/></svg>Valk<small>6,5 m, kielboot</small></button></div><div id="stRacew"><h3>Race</h3><div class="seg" id="stRace"><button data-v="kort" class="on">Kort<small>3 opdrachten</small></button><button data-v="lang">Lang<small>6 opdrachten</small></button></div></div></div>
 <h3>Wind</h3><div class="seg" id="stWind"><button data-v="2.5">Zwak<small>2 Bft · 5 kn</small></button><button data-v="4" class="on">Matig<small>3 Bft · 8 kn</small></button><button data-v="6.5">Stevig<small>4 Bft · 13 kn</small></button><button data-v="9">Vrij krachtig<small>5 Bft · 17 kn</small></button></div>
 </div></div>
@@ -332,7 +335,7 @@ body.mob #wedTask{transform:translateX(-50%) scale(.72);transform-origin:top cen
 
 <div id="dipO" hidden><div class="dip glass"><img id="dipLogo" alt=""><div class="dk">Zeilschool Sailor Siert</div><h2>Diploma <span id="dipT"></span></h2><p>Dit diploma is behaald door</p><div class="dn" id="dipN"></div><p class="dd" id="dipD"></p>
 <div class="row"><button id="dipNext">Volgend diploma</button><button id="dipFree">Vrij zeilen</button></div></div></div>
-<div id="cdO" hidden></div><div id="wedTask" class="glass" hidden></div><div id="wedO" hidden><div class="dip glass"><div style="font-size:40px">🏁</div><h2 id="wedT"></h2><p id="wedD"></p><table id="wedTab"></table><div class="row"><button id="wedNext">Nog een keer</button><button id="wedHome">🏠 Start</button></div></div></div><div id="blTask" class="glass" hidden></div><div id="blO" hidden><div class="dip glass"><div style="font-size:40px">🧭</div><h2 id="blT"></h2><p id="blD"></p><table id="blTab"></table><div class="row"><button id="blNext">Nog een keer</button><button id="blHome">🏠 Start</button></div></div></div><div id="fotoO" hidden><div class="dip glass"><img id="fotoI" alt="Foto van je boot"><div class="row"><a id="fotoD" class="btn" download="zeilschool-foto.png">💾 Bewaren</a><button id="fotoX">Verder varen</button></div><p>Lukt bewaren niet? Klik met rechts op de foto en kies "Afbeelding bewaren".</p></div></div><div id="winO" hidden><div class="dip glass"><div style="font-size:44px">🏆</div><h2 id="winT"></h2><p id="winD"></p><div class="row"><button id="winNext">Nog een race</button><button id="winHome">🏠 Start</button></div></div></div>
+<div id="cerO" hidden><div class="glass"><b id="cerT">Prijsuitreiking</b><button id="cerX">Overslaan</button></div></div><div id="cdO" hidden></div><div id="wedTask" class="glass" hidden></div><div id="wedO" hidden><div class="dip glass"><div style="font-size:40px">🏁</div><h2 id="wedT"></h2><p id="wedD"></p><table id="wedTab"></table><div id="wedS" hidden></div><div class="row"><button id="wedNext">Nog een keer</button><button id="wedHome">🏠 Start</button></div></div></div><div id="blTask" class="glass" hidden></div><div id="blO" hidden><div class="dip glass"><div style="font-size:40px">🧭</div><h2 id="blT"></h2><p id="blD"></p><table id="blTab"></table><div class="row"><button id="blNext">Nog een keer</button><button id="blHome">🏠 Start</button></div></div></div><div id="fotoO" hidden><div class="dip glass"><img id="fotoI" alt="Foto van je boot"><div class="row"><a id="fotoD" class="btn" download="zeilschool-foto.png">💾 Bewaren</a><button id="fotoX">Verder varen</button></div><p>Lukt bewaren niet? Klik met rechts op de foto en kies "Afbeelding bewaren".</p></div></div><div id="winO" hidden><div class="dip glass"><div style="font-size:44px">🏆</div><h2 id="winT"></h2><p id="winD"></p><div class="row"><button id="winNext">Nog een race</button><button id="winHome">🏠 Start</button></div></div></div>
 <div id="sp0" class="glass sph" hidden><div class="ph">Rood</div><canvas width="300" height="300"></canvas><div class="k"></div><div class="m"><span>Snelheid<br><b class="v"></b></span><span>Helling<br><b class="h"></b></span></div><div class="tq" hidden></div><div class="sb"><button class="cmb"></button><button class="zwb"></button><button class="gnb" hidden></button><button class="adb" hidden></button></div></div><div id="sp1" class="glass sph" hidden><div class="ph">Blauw</div><canvas width="300" height="300"></canvas><div class="k"></div><div class="m"><span>Snelheid<br><b class="v"></b></span><span>Helling<br><b class="h"></b></span></div><div class="tq" hidden></div><div class="sb"><button class="cmb"></button><button class="zwb"></button><button class="gnb" hidden></button><button class="adb" hidden></button></div></div><div id="splitUI" hidden><i></i><b class="l">Rood · pijltjes</b><b class="r">Blauw · A D W S</b></div>
 <div id="made">Made by Siert, december 2026</div>
 <div id="act"><button id="hb_a" data-k="Enter" hidden>✋ Afduwen <small>je zit vast</small></button><button id="hb_hv" data-k="Enter" hidden>⚓ Aanmeren <small>naar de haven</small></button></div>
@@ -543,6 +546,30 @@ function polV(t,twa,Vw){const T=POL[t]||POL.opti,w=clamp(Vw,2.5,9);let i=0;while
   return (row(i)*(1-f)+row(i+1)*f)*Vw}
 function vmgAng(t,Vw){let up=45,bu=-1,dn=180,bd=-1;for(let a=38;a<=90;a++){const v=polV(t,a,Vw)*Math.cos(a*D2R);if(v>bu){bu=v;up=a}}for(let a=110;a<=180;a++){const v=-polV(t,a,Vw)*Math.cos(a*D2R);if(v>bd){bd=v;dn=a}}return{up,dn}}
 const WED={on:false},WEDNM=['groene','rode','paarse','gele'];
+// seizoen: 5 wedstrijden achter elkaar (andere baan en wind), punten per plaats, eindklassement en prijsuitreiking in het dorp
+const SZ={on:false},SZB=['wl','tri','trap','wl','lang'],SZW=[0,70,-45,135,25],SZP=[10,8,6,5,4,3];
+const szId=p=>p.me?'me':'a'+p.i,szName=id=>id==='me'?(ZL.speler||'Jij'):'De '+WEDNM[+id.slice(1)]+' boot',szCol=id=>id==='me'?'#0d2b3e':'#'+AI[+id.slice(1)].c.toString(16).padStart(6,'0');
+function szRace(){const w=$('wdir');w.value=((SZ.wd0+SZW[SZ.i])%360+360)%360;w.dispatchEvent(new Event('input'));wedStart('kort',SZB[SZ.i]);if(WED.on)WED.res=null}
+const szLoad=()=>{try{const o=JSON.parse(localStorage.getItem('zsSeizoen')||'null');return o&&o.i>0&&o.i<SZB.length?o:null}catch(e){return null}},szSave=o=>{try{o?localStorage.setItem('zsSeizoen',JSON.stringify(o)):localStorage.removeItem('zsSeizoen')}catch(e){}};
+function szMenu(){const o=szLoad(),b=document.querySelector('#stMode [data-v=seiz] small');if(b)b.textContent=o?'verder: wedstrijd '+(o.i+1)+' van '+SZB.length:'5 wedstrijden, win de beker'}
+function szStart(fresh){const o=fresh?null:szLoad();SZ.on=true;SZ.i=o?o.i:0;SZ.pts=o?o.pts:{};SZ.wd0=o?o.wd0:+$('wdir').value;szRace()}
+function szStand(){return Object.entries(SZ.pts).sort((a,b)=>b[1]-a[1])}
+function szAfter(pl){pl.forEach((p,k)=>{const id=szId(p);SZ.pts[id]=(SZ.pts[id]||0)+(SZP[k]||2)});const st=szStand(),last=SZ.i>=SZB.length-1,me=st.findIndex(e=>e[0]==='me')+1;szSave(last?null:{i:SZ.i+1,pts:SZ.pts,wd0:SZ.wd0});szMenu();
+  $('wedD').textContent='Wedstrijd '+(SZ.i+1)+' van '+SZB.length+' van het seizoen.';
+  if(last){$('wedT').textContent=me===1?'Kampioen van het seizoen! 🏆':'Seizoen klaar: '+me+'e plaats';$('wedD').textContent=me===1?'Je hebt de meeste punten. Op naar de prijsuitreiking!':'Het eindklassement na 5 wedstrijden.'}
+  $('wedS').innerHTML='<h3>'+(last?'Eindklassement':'Klassement')+'</h3><table>'+st.map((e,k)=>'<tr'+(e[0]==='me'?' class="me"':'')+'><td class="c">'+(k+1)+'</td><td><b style="color:'+szCol(e[0])+'">'+szName(e[0])+'</b></td><td class="t">'+e[1]+' punten</td></tr>').join('')+'</table>';$('wedS').hidden=false;
+  $('wedNext').textContent=last?(me===1?'🏆 Naar de prijsuitreiking':'Nog een seizoen'):'Volgende wedstrijd ('+(SZ.i+2)+' van '+SZB.length+')';SZ.win=last&&me===1}
+function szNext(){$('wedO').hidden=true;$('wedS').hidden=true;WED.res=null;
+  if(SZ.i<SZB.length-1){SZ.i++;szRace();paused=false;return}
+  if(SZ.win){szCer();return}szStart(true);paused=false}
+function szCer(){const S=BOATS[0].S;wedStop();Object.assign(S,{x:34.52,y:34.75,hdg:0,v:0,heel:0,hit:0,wallT:0,moored:true});paused=true;
+  const st=szStand(),cz=id=>id==='me'?(ZOPT.vest.find(o=>o[0]===ZL.vest)||ZOPT.vest[0])[1]:AI[+id.slice(1)].c;
+  const n=(+localStorage.getItem('zsBekers')||0)+1;try{localStorage.setItem('zsBekers',n)}catch(e){}
+  document.body.classList.add('cine');$('cerO').hidden=false;$('cerT').textContent='Prijsuitreiking'+(ZL.speler?': '+ZL.speler+' wint het seizoen!':'');
+  if(window.__CER)window.__CER.start({cols:st.slice(0,3).map(e=>cz(e[0])),done:()=>szCerEnd(n)});else szCerEnd(n)}
+function szCerEnd(n){if(window.__CER){window.__CER.stop();window.__CER.bekers(n)}document.body.classList.remove('cine');$('cerO').hidden=true;SZ.on=false;
+  $('wedT').textContent='Kampioen! 🏆';$('wedD').textContent='Je beker staat nu op de kade in het dorp'+(n>1?'. Je hebt er al '+n+'!':'.');$('wedTab').innerHTML='';$('wedS').hidden=true;$('wedNext').textContent='Nog een seizoen';SZ.again=true;$('wedO').hidden=false}
+
 const wedSE=(x,y)=>{const W=WED,dx=x-W.C[0],dy=y-W.C[1];return[dx*W.u[0]+dy*W.u[1],dx*W.r[0]+dy*W.r[1]]}; // s = hoe ver boven de startlijn, e = hoe ver opzij
 // baan uitzetten: startlijn dwars op de wind, boei 1 recht boven de wind, boei 2 net onder de startlijn; zoek vrij water zonder eilanden
 let WEDFREE=null;
@@ -735,7 +762,7 @@ function wedEnd(){const W=WED;if(W.done)return;W.done=true;const pl=wedPlace();p
   $('wedTab').innerHTML=pl.map((p,k)=>{const nm=p.me?(W.n===2?(p.pi?'Blauw (speler 2)':'Rood (speler 1)'):(ZL.speler||'Jij')):'De '+WEDNM[p.i]+' boot',col=p.me?(W.n===2?(p.pi?'#3a86ff':'#e63946'):'#0d2b3e'):'#'+AI[p.i].c.toString(16).padStart(6,'0'),
     tm=p.f!=null?wedTf(p.f)+(p.me&&p.fp?' <small>(+'+10*p.fp+' s straf)</small>':''):'<small>nog onderweg</small>';
     return '<tr'+(p.me?' class="me"':'')+'><td class="c">'+(k+1)+'</td><td><b style="color:'+col+'">'+nm+'</b></td><td class="t">'+tm+'</td></tr>'}).join('');
-  W.res=pl;$('wedO').hidden=false}
+  W.res=pl;if(SZ.on)szAfter(pl);else{$('wedS').hidden=true;$('wedNext').textContent='Nog een keer'}$('wedO').hidden=false}
 function aiStep(dt){if(!(dt>0)||dt>0.2)return;const wFrom=(+$('wdir').value+G.d+360)%360,Vw=+$('wsp').value*G.m;
   for(const a of AI){if(a.off)continue;
     const race=WED.on&&a.r&&a.r.fin==null;let want;
@@ -965,11 +992,17 @@ SND.init=function(){if(this.started){if(this.ac&&this.ac.state==='suspended')thi
   const w=src(),wf=ac.createBiquadFilter();wf.type='bandpass';wf.Q.value=0.6;wf.frequency.value=500;this.wg=ac.createGain();this.wg.gain.value=0;w.connect(wf);wf.connect(this.wg);this.wg.connect(this.master);this.wf=wf;
   // water langs de romp: laag kabbelen, harder als je sneller gaat
   const s2=src(),sf=ac.createBiquadFilter();sf.type='lowpass';sf.frequency.value=380;this.sg=ac.createGain();this.sg.gain.value=0;s2.connect(sf);sf.connect(this.sg);this.sg.connect(this.master);this.sf=sf;
+  // klapperend zeil: ruis die snel aan/uit gaat (brrrap)
+  const s3=src(),ff=ac.createBiquadFilter();ff.type='bandpass';ff.frequency.value=300;ff.Q.value=0.8;const am=ac.createGain();am.gain.value=0.5;this.fg=ac.createGain();this.fg.gain.value=0;s3.connect(ff);ff.connect(am);am.connect(this.fg);this.fg.connect(this.master);
+  const lfo=ac.createOscillator();this.buf=buf;lfo.type='sine';lfo.frequency.value=9;const lg=ac.createGain();lg.gain.value=0.35;lfo.connect(lg);lg.connect(am.gain);lfo.start();this.lfo=lfo;this.ff=ff;
  }catch(e){}};
 SND.set=function(on){this.on=on;try{localStorage.setItem('zsGeluid',on?'1':'0')}catch(e){}if(this.master)this.master.gain.setTargetAtTime(on?1:0,this.ac.currentTime,0.3)};
-SND.update=function(wind,v,dt){if(!this.ac)return;const t=this.ac.currentTime,wn=Math.min(1,wind/10);
+SND.update=function(wind,v,dt,flap){if(!this.ac)return;const t=this.ac.currentTime,wn=Math.min(1,wind/10);
+  if(this.fg){const wv=Math.max(0.3,Math.min(1.2,wind/8)),fv=flap?0.018*wv:0;if(flap&&this.on){this.nS=(this.nS||0)-dt;if(this.nS<=0){this.snap(wv*(0.45+Math.random()*0.55));this.nS=(0.08+Math.random()*0.22)/Math.max(0.6,wv)}}this.fg.gain.setTargetAtTime(fv,t,flap?0.12:0.25);if(Math.random()<dt*3)this.lfo.frequency.setTargetAtTime(6+wind*0.6+Math.random()*4,t,0.2);this.ff.frequency.setTargetAtTime(240+wind*25,t,0.5)}
   this.wg.gain.setTargetAtTime(0.022*wn*Math.max(0,Math.min(1,((typeof G!=='undefined'?G.m:1)-1.06)/0.2)),t,1.5);this.wf.frequency.setTargetAtTime(350+500*wn,t,0.8);
   const vv=Math.min(1,v/4);this.sg.gain.setTargetAtTime(0.03*vv*vv,t,0.8);this.sf.frequency.setTargetAtTime(260+700*vv,t,0.5)};
+SND.snap=function(v){try{const ac=this.ac,t=ac.currentTime+0.005,n=ac.createBufferSource();n.buffer=this.buf;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=700+Math.random()*1100;bp.Q.value=0.7;const g=ac.createGain(),d=0.05+Math.random()*0.07;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.11*v,t+0.004);g.gain.exponentialRampToValueAtTime(0.0001,t+d);n.connect(bp);bp.connect(g);g.connect(this.master);n.start(t,Math.random()*3);n.stop(t+d+0.02);
+  const o=ac.createOscillator(),og=ac.createGain();o.type='sine';o.frequency.setValueAtTime(110+Math.random()*40,t);o.frequency.exponentialRampToValueAtTime(60,t+0.06);og.gain.setValueAtTime(0.0001,t);og.gain.exponentialRampToValueAtTime(0.05*v,t+0.003);og.gain.exponentialRampToValueAtTime(0.0001,t+0.07);o.connect(og);og.connect(this.master);o.start(t);o.stop(t+0.09)}catch(e){}};
 SND.gull=function(vol,pan){if(!this.ac||!this.on)return;const ac=this.ac,t0=ac.currentTime,n=2+Math.floor(Math.random()*2),p=ac.createStereoPanner?ac.createStereoPanner():null;
   const out=ac.createGain();out.gain.value=vol;if(p){p.pan.value=pan;out.connect(p);p.connect(this.master)}else out.connect(this.master);
   for(let k=0;k<n;k++){const t=t0+k*0.42+Math.random()*0.05,o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain(),f0=1500+Math.random()*250;
@@ -1232,10 +1265,10 @@ uniform float uRef,uOn,uT,uU,uHs,uLam,uA0,uSmF,uBV,uBL,uBB,uBS,uRip,uMH;uniform 
   const bowM=new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,side:T.DoubleSide,depthWrite:false});const bowG=new T.Group();
   for(const sd of[-1,1]){const m=new T.Mesh(new T.PlaneGeometry(1.4,1),bowM);m.rotation.x=-Math.PI/2;m.userData.sd=sd;m.renderOrder=3;bowG.add(m)}yawG.add(bowG);
   // spatwater: druppeltjes die omhoog spatten en terugvallen
-  const NSP=140,spP=new Float32Array(NSP*3),spV=new Float32Array(NSP*3),spL=new Float32Array(NSP);
+  const NSP=260,spP=new Float32Array(NSP*3),spV=new Float32Array(NSP*3),spL=new Float32Array(NSP);
   const spGeo=new T.BufferGeometry();spGeo.setAttribute('position',new T.BufferAttribute(spP,3));
-  const spray=new T.Points(spGeo,new T.PointsMaterial({color:0xf4fbff,size:0.9,transparent:true,opacity:0.85,depthWrite:false,alphaMap:(()=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'#fff');g.addColorStop(0.5,'#aaa');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,32,32);return new T.CanvasTexture(c)})(),alphaTest:0.05}));spray.frustumCulled=false;spray.renderOrder=4;yawG.add(spray);
-  let spT=performance.now(),spAcc=0,pitch0=0;
+  const spray=new T.Points(spGeo,new T.PointsMaterial({color:0xffffff,size:1.8,transparent:true,opacity:0.95,depthWrite:false,alphaMap:(()=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'#fff');g.addColorStop(0.5,'#aaa');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,32,32);return new T.CanvasTexture(c)})(),alphaTest:0.05}));spray.frustumCulled=false;spray.renderOrder=4;spray.visible=false;yawG.add(spray);
+  let spT=performance.now(),spAcc=0,pitch0=0,spCd=0;
   const view={az:0,el:0.18,dist:185,drag:null,follow:null,mode:'mee',split:true};
   view.preset=()=>{const op=view.type==='opti',la=view.type==='laser'||view.type==='feva'||view.type==='v420'||view.type==='valk',d0=op?7.4*100/K:la?(view.type==='feva'?9.6:view.type==='v420'?11:view.type==='valk'?14:10.5)*100/K:185,m=view.mode;view.az=m==='kant'?(view.follow||0)+Math.PI/2:0;view.el=m==='boven'?1.42:m==='kant'?0.1:(op?0.17:la?0.16:0.18);view.dist=m==='boven'?d0*1.6:m==='kant'?d0*1.5:d0*1.3*1.21} // meevaren: 2 scroll-klikken verder weg, hele boot met masttop in beeld;
   view.setMode=m=>{view.mode=m;view.preset()};
@@ -1571,6 +1604,7 @@ uniform float uRef,uOn,uT,uU,uHs,uLam,uA0,uSmF,uBV,uBL,uBB,uBS,uRip,uMH;uniform 
     const tiller=new T.Mesh(new T.BoxGeometry(0.45,0.45,7),mat(0x8a5a32));tiller.position.set(0,1.6,-3.2);tiller.rotation.x=-0.08;
     const knob=new T.Mesh(new T.SphereGeometry(0.45,10,8),mat(0x3b2a1a));knob.position.set(0,1.88,-6.6);
     rud.add(blade,stock,tiller,knob);if(LA){blade.scale.set(1,0.85,0.85);blade.position.y=-D*0.55-2.9}if(VK){rud.position.y=0.36*sm;rud.position.z=L/2+0.2;blade.scale.set(1,1.25,1.15);blade.position.y=-D*0.55-3.2-0.36*sm*0.85;stock.scale.y=1.4;tiller.scale.z=1.45;tiller.position.z=-4.6;knob.position.z=-9.4}if(OP){blade.scale.set(1,0.62,0.8);blade.position.y=-D*0.55-2.1;stock.scale.y=0.6;stock.position.y=-D/2+0.5}
+    {const sb=stock.position.y-(D+3)*stock.scale.y/2,top=tiller.position.y+3.5*tiller.scale.z*Math.sin(-tiller.rotation.x)+0.55;stock.scale.y=(top-sb)/(D+3);stock.position.y=(sb+top)/2;stock.position.z=0.12}
     // zeilertje (1,5 m), zit schuin op de rand van de kuip, benen in de kuip
 
     const {man,spine,legs,arms,bone,dark}=mkMan(ZQ());
@@ -1876,7 +1910,8 @@ uniform float uRef,uOn,uT,uU,uHs,uLam,uA0,uSmF,uBV,uBL,uBB,uBS,uRip,uMH;uniform 
         const fl=Math.sin(t*0.9+fp),flap=(fl>0.4?Math.sin(t*5.5+fp)*0.45:0.08);L.rotation.z=-flap;Rw.rotation.z=flap;L.userData.o.rotation.z=flap*0.6;Rw.userData.o.rotation.z=-flap*0.6})}
   }
   { const sm=100/K,g=new T.Group(),L=lm2=>new T.MeshLambertMaterial({color:lm2}),wood=L(0x7a4f2c),woodL=L(0x9b6a3d),wht=L(0xeeeae0),blu=L(0x2f5d7c),red=L(0xa8322a),dk=L(0x2a2d30);
-    const NS=14,pos=[],idx=[],sec=[],LEN=4.6;for(let i=0;i<=NS;i++){const t=i/NS,z=(t-0.5)*LEN,b=0.95*Math.pow(Math.sin(Math.PI*Math.min(1,0.18+0.82*t)),0.6)*(t<0.12?0.75+t*2:1),yb=0.05+0.35*Math.pow(1-t,3),ys=0.75+0.25*Math.pow(1-t,2);
+    const NS=14,pos=[],idx=[],sec=[],LEN=4.6,bw=t=>{const u=1-t;return 0.95*Math.pow(Math.sin(Math.PI*Math.min(1,0.18+0.82*u)),0.6)*(u<0.12?0.75+u*2:1)}; // boeg vooraan (-z), brede spiegel achter bij de motor
+    for(let i=0;i<=NS;i++){const t=i/NS,z=(t-0.5)*LEN,b=bw(t),yb=0.05+0.35*Math.pow(1-t,3),ys=0.75+0.25*Math.pow(1-t,2);
       sec.push([[-b,ys],[-b*0.85,yb+0.18],[-b*0.35,yb],[0,yb-0.03],[b*0.35,yb],[b*0.85,yb+0.18],[b,ys]].map(([x,y])=>[x,y,z]))}
     sec.forEach(P=>P.forEach(q=>pos.push(q[0]*sm,q[1]*sm,q[2]*sm)));for(let i=0;i<NS;i++)for(let j=0;j<6;j++){const a1=i*7+j;idx.push(a1,a1+7,a1+1,a1+1,a1+7,a1+8)}
     {const c0=pos.length/3;sec[NS].forEach(q=>pos.push(q[0]*sm,q[1]*sm,q[2]*sm));for(let j=1;j<6;j++)idx.push(c0,c0+j,c0+j+1)}
@@ -1885,7 +1920,9 @@ uniform float uRef,uOn,uT,uU,uHs,uLam,uA0,uSmF,uBV,uBL,uBB,uBS,uRip,uMH;uniform 
     const rimPts=[];for(let i=0;i<=NS;i++)rimPts.push(new T.Vector3(sec[i][6][0]*sm,sec[i][6][1]*sm,sec[i][6][2]*sm));for(let i=NS;i>=0;i--)rimPts.push(new T.Vector3(sec[i][0][0]*sm,sec[i][0][1]*sm,sec[i][0][2]*sm));
     g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(rimPts,true),100,0.05*sm,5,true),wht));
     const B=(w,h,d,m,x,y,z)=>{const o=new T.Mesh(new T.BoxGeometry(w*sm,h*sm,d*sm),m);o.position.set(x*sm,y*sm,z*sm);g.add(o);return o};
-    B(1.6,0.06,3.6,woodL,0,0.32,0.1);B(1.1,1.0,0.9,wht,0,0.85,0.75);B(1.25,0.08,1.1,red,0,1.39,0.75);B(0.9,0.35,0.04,L(0x22313a),0,1.05,0.29);
+    {const sh=new T.Shape(),zs=[];for(let z=-1.25;z<=2.21;z+=0.24)zs.push(Math.min(z,2.2));zs.forEach((z,i)=>{const w=0.72*bw((z+LEN/2)/LEN);i?sh.lineTo(w*sm,z*sm):sh.moveTo(w*sm,z*sm)});[...zs].reverse().forEach(z=>sh.lineTo(-0.72*bw((z+LEN/2)/LEN)*sm,z*sm));
+      const fg=new T.ShapeGeometry(sh);fg.rotateX(Math.PI/2);const fl=new T.Mesh(fg,woodL);fl.material.side=T.DoubleSide;fl.position.y=0.35*sm;g.add(fl)} // vloer volgt de vorm van de romp
+    B(1.1,1.0,0.9,wht,0,0.85,0.75);B(1.25,0.08,1.1,red,0,1.39,0.75);B(0.9,0.35,0.04,L(0x22313a),0,1.05,0.29);
     B(0.12,0.3,0.25,dk,0,0.55,2.35);B(0.06,0.5,0.06,dk,0,0.25,2.45); // buitenboordmotortje
     B(0.4,0.25,0.3,L(0x3a6b3a),0.45,0.45,-0.6); // viskist
     // visser: zit op de bank, hengel over de rand
@@ -1968,7 +2005,7 @@ uniform float uRef,uOn,uT,uU,uHs,uLam,uA0,uSmF,uBV,uBL,uBB,uBS,uRip,uMH;uniform 
         g.add(B(w,wallH,d,red,0,wallH/2,0));
         for(let i=-w/2+0.25;i<w/2;i+=0.5)g.add(B(0.04,wallH,0.03,redD,i,wallH/2,d/2+0.01)),g.add(B(0.04,wallH,0.03,redD,i,wallH/2,-d/2-0.01));
         const gs=new T.Shape();gs.moveTo(-d/2,0);gs.lineTo(d/2,0);gs.lineTo(0,rh);gs.closePath();const gg=new T.ShapeGeometry(gs);gg.scale(su,su,su);
-        for(const sx of[-1,1]){const m=new T.Mesh(gg,red);m.rotation.y=Math.PI/2;m.position.set(sx*w/2*su,wallH*su,0);g.add(m)}
+        for(const sx of[-1,1]){const m=new T.Mesh(gg,red);m.rotation.y=sx*Math.PI/2;m.position.set(sx*(w/2+0.005)*su,wallH*su,0);g.add(m)} // beide puntgevels naar buiten (anders zie je er van één kant doorheen)
         const sl=Math.hypot(d/2+0.35,rh+0.25),ra=Math.atan2(rh,d/2);
         for(const sz of[-1,1]){const r=new T.Mesh(new T.BoxGeometry((w+0.7)*su,0.14*su,sl*su),roofM);r.rotation.x=sz*ra;r.position.set(0,(wallH+rh/2-0.02)*su,sz*(d/4+0.02)*su);g.add(r);
           const fb=new T.Mesh(new T.BoxGeometry((w+0.72)*su,0.16*su,0.06*su),wht);fb.rotation.x=sz*ra;fb.position.set(0,(wallH-0.1)*su,sz*(d/2+0.33)*su);g.add(fb)}
@@ -2332,6 +2369,44 @@ uniform float uRef,uOn,uT,uU,uHs,uLam,uA0,uSmF,uBV,uBL,uBB,uBS,uRip,uMH;uniform 
       PPL.push((t,dt)=>{dt=dt||0.016;const S=window.ZS&&ZS.S;if(!S)return;const d=Math.hypot(S.x*100-3428,S.y*100-(QZ-140))/su; // afstand in meters
         const n=d<22;if(near===null)near=n;else if(n!==near&&(n||d>40)){near=n;say(pickT(n?HI:BYE))}
         if(talk>0){talk-=dt;u.am[0].rotation.x=-2.6+Math.sin(t*6)*0.35;u.am[0].rotation.z=-0.25;u.hd.rotation.y=0.3*Math.sin(t*1.3);if(talk<=0){bub.visible=false;u.am[0].rotation.x=0;u.am[0].rotation.z=0}}})}
+     // prijsuitreiking op de kade (seizoen gewonnen): podium, instructeur, publiek dat klapt, vlaggen omhoog; beker blijft daarna in de haven staan
+     {const PX=2700,PZ=QZ-12,KY=9,cg=new T.Group();cg.visible=false;dg.add(cg);
+      const pod=(x,h,c)=>{const m=new T.Mesh(new T.BoxGeometry(1.25*su,h*su,1.1*su),HM(c));m.position.set(x,KY+h*su/2,PZ);cg.add(m);
+        const n=new T.Mesh(new T.BoxGeometry(0.5*su,0.5*su,0.02*su),HM(0xffffff));n.position.set(x,KY+h*su*0.55,PZ+0.56*su);cg.add(n);return KY+h*su};
+      const D1=pod(PX,0.9,0x2f6fb5),D2=pod(PX-1.3*su,0.6,0x2f6fb5),D3=pod(PX+1.3*su,0.4,0x2f6fb5);
+      const cupM=new T.MeshPhongMaterial({color:0xf0b63a,specular:0xfff0b8,shininess:80}),
+        mkCup=sc=>{const pts=[[0,0],[0.12,0],[0.12,0.03],[0.04,0.05],[0.03,0.15],[0.05,0.18],[0.13,0.24],[0.15,0.34],[0.14,0.36]].map(([x,y])=>new T.Vector2(x*su*sc,y*su*sc));
+          const g=new T.Group(),c=new T.Mesh(new T.LatheGeometry(pts,20),cupM);c.material.side=T.DoubleSide;g.add(c);
+          for(const sx of[-1,1]){const h=new T.Mesh(new T.TorusGeometry(0.06*su*sc,0.012*su*sc,6,14,Math.PI),cupM);h.position.set(sx*0.15*su*sc,0.28*su*sc,0);h.rotation.z=sx>0?-Math.PI/2:Math.PI/2;g.add(h)}return g};
+      const cup=mkCup(1);cg.add(cup);
+      const fig=[mkP('sta'),mkP('sta'),mkP('sta')];[[PX,D1],[PX-1.3*su,D2],[PX+1.3*su,D3]].forEach(([x,y],i)=>{const f=fig[i];f.position.set(x,y,PZ);f.rotation.y=Math.PI;cg.add(f)});
+      const ins=mkP('sta',{shirt:0xe8642c,pants:0x1f3550,shoe:0xf2f2f2});ins.position.set(PX+1.0*su,KY,PZ+1.3*su);ins.rotation.y=Math.atan2(1.0,1.3);cg.add(ins);
+      const crowd=[];for(let i=0;i<11;i++){const f=mkP('sta');const a=-0.9+1.8*i/10,r=(5.2+(i%3)*0.9)*su;f.position.set(PX+Math.sin(a)*r,KY,PZ+Math.cos(a)*r);f.rotation.y=a;f.userData.ph=pr()*6;cg.add(f);crowd.push(f)}
+      const flags=[];[-3.2,3.2].forEach((dx,k)=>{const pole=new T.Mesh(new T.CylinderGeometry(0.04*su,0.05*su,5*su,6),HM(0xe9e9e9));pole.position.set(PX+dx*su,KY+2.5*su,PZ-0.6*su);cg.add(pole);
+        const f=new T.Mesh(new T.PlaneGeometry(1.1*su,0.7*su),HM(k?0xffd23f:0xe63946));f.material.side=T.DoubleSide;f.position.set(PX+dx*su+0.55*su,KY+0.8*su,PZ-0.6*su);cg.add(f);flags.push(f)});
+      // beker in de haven: sokkel met bekers naast de zeilschool
+      const bk=new T.Group();bk.position.set(PX+4.5*su,KY,PZ-1.6*su);dg.add(bk);const sok=new T.Mesh(new T.BoxGeometry(1.0*su,1.0*su,0.7*su),HM(0x9a968e));sok.position.y=0.5*su;bk.add(sok);
+      const bekers=n=>{while(bk.children.length>1)bk.remove(bk.children[1]);n=Math.min(n,5);for(let i=0;i<n;i++){const c=mkCup(0.8);c.position.set((i-(n-1)/2)*0.28*su,1.0*su,0);bk.add(c)}bk.visible=n>0};
+      bekers(+localStorage.getItem('zsBekers')||0);
+      let on=false,ct=0,crgb=null,done=null;const L=14;
+      const setArms=(f,a)=>{f.userData.am.forEach(m=>{m.rotation.x=a;m.rotation.z=0})};
+      window.__CER={L,pos:[PX,PZ,QZ],start(o){o=o||{};const cols=o.cols||[];fig.forEach((f,i)=>{const c=cols[i];if(c!=null)f.traverse(m=>{if(m.isMesh&&m.material&&m.material.color&&m.userData.body)m.material.color.setHex(c)})});
+          fig.forEach(f=>setArms(f,0));setArms(ins,0);cup.position.set(ins.position.x-0.35*su,KY+1.15*su,ins.position.z-0.45*su);flags.forEach(f=>f.position.y=KY+0.8*su);cg.visible=true;on=true;ct=0;done=o.done||null},
+        stop(){on=false;cg.visible=false;window.__CINE=null},bekers,
+        get t(){return ct},set t(v){ct=v}};
+      // body-materiaal markeren zodat de winnaar zijn eigen kleuren krijgt
+      fig.forEach(f=>{f.userData.hip.children.forEach(m=>{if(m.isMesh&&m.geometry===G.body){m.material=m.material.clone();m.userData.body=1}})});
+      window.__CINE=null;
+      PPL.push((t,dt)=>{if(!on)return;dt=Math.min(dt||0.016,0.05);ct+=dt;const k=Math.min(1,ct/5),e=k*k*(3-2*k);
+        window.__CINE=()=>[PX+(60-52*e)*0.6,KY+(80-42*e),PZ+(250-150*e),PX,KY+(1.5-0.2*e)*su+12*(1-e),PZ];
+        // instructeur loopt met de beker naar de winnaar en geeft hem (5-8 s), winnaar houdt hem omhoog (8-14 s)
+        const ia=ct<4.5?0:ct<8?Math.min(1,(ct-4.5)/1.2):Math.max(0,1-(ct-8)/0.8);setArms(ins,-1.2*ia);
+        if(ct<7.5){const g=Math.max(0,Math.min(1,(ct-4.5)/3));cup.position.set(ins.position.x-0.35*su-g*0.55*su,KY+1.15*su+g*(D1-KY),ins.position.z-0.45*su-g*0.8*su)}
+        else{const w=Math.min(1,(ct-7.5)/1.2);setArms(fig[0],-1.0-1.9*w);cup.position.set(PX,D1+(1.15+0.85*w)*su,PZ+0.12*su*(1-w))}
+        // publiek klapt rustig zodra de beker gegeven is
+        crowd.forEach(f=>{const u=f.userData;if(ct>7.5){const c=Math.sin(t*9+u.ph)*0.16;u.am.forEach((m,i)=>{m.rotation.x=-0.75;m.rotation.z=(i?-1:1)*(0.42+c);m.userData.el.rotation.x=-1.35})}else{u.am.forEach(m=>{m.rotation.x=0;m.rotation.z=0;m.userData.el.rotation.x=-0.15})}});
+        flags.forEach(f=>{f.position.y=KY+0.8*su+Math.min(1,Math.max(0,(ct-6)/5))*3.8*su});
+        if(ct>=L&&done){const d=done;done=null;d()}})}
      // terras: 2 mensen per tafel, kletsen (kop draait af en toe, kopje naar de mond)
      for(let i=0;i<3;i++){const tx=3050+i*55,tz=QZ+48;for(const a of(i===1?[0,2.1,4.2]:[0,2.1])){const cx=tx+Math.cos(a)*7.5,cz=tz+Math.sin(a)*7.5,p=place(mkP('zit'),cx,cz,9+3.6-0.47*su+0.02,Math.atan2(tx-cx,tz-cz));
        const u=p.userData,ph=pr()*20;PPL.push(t=>{u.hd.rotation.y=Math.sin(t*0.21+ph)*0.45;const c=Math.max(0,Math.sin(t*0.15+ph*2));u.am[1].rotation.x=-0.7-1.6*c*c})}}
@@ -2444,7 +2519,7 @@ uniform float uRef,uOn,uT,uU,uHs,uLam,uA0,uSmF,uBV,uBL,uBB,uBS,uRip,uMH;uniform 
     const smokes=pick.map(h=>{const p=null;const N=14,pu=[];
       for(let k=0;k<N;k++){const m=new T.SpriteMaterial({map:tex,color:0xa9afb6,transparent:true,depthWrite:false,opacity:0,fog:true}),sp=new T.Sprite(m);worldG.add(sp);pu.push({sp,age:k/N,j:r2()*6.28})}
       return{h,p,pu,life:9+r2()*4}});
-    window.__SMOKE=smokes.length;PPL.push((t,dt)=>{const S0=BOATS[0].S;SND.update(+$('wsp').value*(typeof G!=='undefined'?G.m:1),S0?Math.abs(S0.v):0,dt)});
+    window.__SMOKE=smokes.length;PPL.push((t,dt)=>{const S0=BOATS[0].S;let fl=false;try{fl=!paused&&typeof sail==='function'&&sail().flap}catch(e){}SND.update(+$('wsp').value*(typeof G!=='undefined'?G.m:1),S0?Math.abs(S0.v):0,dt,fl)});
     PPL.push((t,dt)=>{dt=dt||0;const wFrom=(+$('wdir').value+(typeof G!=='undefined'?G.d:0)+360)%360,wTo=(wFrom+180)*D2R,V=+$('wsp').value*(typeof G!=='undefined'?G.m:1),ux=Math.sin(wTo),uz=-Math.cos(wTo);
       for(const s of smokes){if(!s.p){scene.updateMatrixWorld(true);s.p=s.h.localToWorld(s.h.userData.chim.clone());worldG.worldToLocal(s.p)}for(const q of s.pu){q.age+=dt/s.life;if(q.age>1)q.age-=1;const a=q.age,T0=a*s.life,rise=Math.min(1.3,0.6+1.6/(1+V))*T0*(1-a*0.35),dr=V*0.55*T0;
         q.sp.position.set(s.p.x+(ux*dr+Math.sin(q.j+a*5)*0.25*a)*sm2,s.p.y+rise*sm2,s.p.z+(uz*dr+Math.cos(q.j+a*4)*0.25*a)*sm2);
@@ -2689,25 +2764,26 @@ uniform float uRef,uOn,uT,uU,uHs,uLam,uA0,uSmF,uBV,uBL,uBB,uBS,uRip,uMH;uniform 
       wk[0].set(sx,sy,0,sst);for(let i=1;i<12;i++)wk[i].z=Math.min(1,Math.max(0,(tt-view.wk2T[i])/4.5))}else wU.uB2P.value.z=0;
     boat.position.y=(st.lift||0)*100/K;boat.rotation.x=st.pitch||0;foam.position.y=0.1+boat.position.y;
     wakeM.opacity=0;wake.visible=false;wake.scale.set(1,1,0.5+st.v);
-    {const L2=st.P.L/2,yb=0.12+boat.position.y-(st.pitch||0)*L2*0.5,vr=st.v*K;bowM.opacity=Math.min(0.75,vr*0.3);
+    {const L2=st.P.L/2,yb=0.12+boat.position.y-(st.pitch||0)*L2*0.5,vr=st.v*K;bowM.opacity=0;bowG.visible=false;
      bowG.children.forEach(m=>{const sd=m.userData.sd,len=L2*(0.3+0.3*Math.min(1,vr/2.5));m.scale.set(1,len,1);m.rotation.z=sd*0.55;m.position.set(sd*Math.sin(0.55)*len/2,yb,-L2*0.97+Math.cos(0.55)*len/2)});
      const now=performance.now(),dt=Math.min(0.05,(now-spT)/1000);spT=now;const sm=100/K,gr=9.81*sm;
      const dp=((st.pitch||0)-pitch0)/Math.max(dt,1e-3);pitch0=st.pitch||0;const Hs=st.sea?st.sea.Hs:0;
-     spAcc+=dt*(vr>0.5?(vr*Hs*14+Math.max(0,dp)*vr*40):0);
+     if(!spray.visible)spAcc=0;else spAcc+=dt*(vr>0.5?(vr*Hs*14+Math.max(0,dp)*vr*40+Math.max(0,vr-2.5)*6):0);spCd-=dt;
+     if(spray.visible&&vr>2&&dp>0.16&&spCd<=0){spAcc+=Math.min(70,(vr-1.5)*9+dp*70);spCd=0.55}
      for(let i=0;i<NSP&&spAcc>=1;i++){if(spL[i]>0)continue;spAcc-=1;const sd=Math.random()<0.5?-1:1;
-       spP[i*3]=sd*(0.5+Math.random()*2);spP[i*3+1]=yb;spP[i*3+2]=-L2*(0.8+Math.random()*0.25);
-       spV[i*3]=sd*(0.6+Math.random()*1.2)*sm;spV[i*3+1]=(0.8+Math.random()*1.6)*Math.min(1.6,0.4+vr*0.35)*sm;spV[i*3+2]=(vr*0.5+Math.random()*0.5)*sm;spL[i]=1}
-     spAcc=Math.min(spAcc,5);
+       const f=0.72+Math.random()*0.26,hb=L2*0.33*Math.sqrt(Math.max(0,(1-f)*2));spP[i*3]=sd*(hb+0.3);spP[i*3+1]=yb+0.2;spP[i*3+2]=-L2*f;
+       spV[i*3]=sd*(1.2+Math.random()*2.2)*sm;spV[i*3+1]=(0.8+Math.random()*1.6)*Math.min(1.6,0.4+vr*0.35)*sm;spV[i*3+2]=(vr*0.5+Math.random()*0.5)*sm;spL[i]=1}
+     spAcc=Math.min(spAcc,75);
      for(let i=0;i<NSP;i++){if(spL[i]<=0){spP[i*3+1]=-999;continue}spV[i*3+1]-=gr*dt;spP[i*3]+=spV[i*3]*dt;spP[i*3+1]+=spV[i*3+1]*dt;spP[i*3+2]+=spV[i*3+2]*dt;
        if(spP[i*3+1]<boat.position.y-0.5)spL[i]=0}
      spGeo.attributes.position.needsUpdate=true}
     const opC=st.P.type==='opti';if(view.type!==st.P.type){view.type=st.P.type;view.preset();cam.fov=opC?42:35;cam.updateProjectionMatrix()}
-    const az=(view.mode==='kant'?0:view.follow)+view.az;window.__az=az;const zf=Math.max(0,Math.min(1,(view.dist-35)/150)),tgt=opC?new T.Vector3(Math.sin(st.hdgR||0)*0.5*100/K,1.15*100/K,-Math.cos(st.hdgR||0)*0.5*100/K):new T.Vector3(0,1.9*100/K+(st.P.mast*0.3)*Math.max(0,zf-0.6),0);cam.position.set(tgt.x+Math.sin(az)*Math.cos(view.el)*view.dist,tgt.y+Math.sin(view.el)*view.dist,tgt.z+Math.cos(az)*Math.cos(view.el)*view.dist);cam.lookAt(tgt);
+    const az=(view.mode==='kant'?0:view.follow)+view.az;window.__az=az;const zf=Math.max(0,Math.min(1,(view.dist-35)/150)),tgt=opC?new T.Vector3(Math.sin(st.hdgR||0)*0.5*100/K,1.15*100/K,-Math.cos(st.hdgR||0)*0.5*100/K):new T.Vector3(0,1.9*100/K+(st.P.mast*0.3)*Math.max(0,zf-0.6),0);cam.position.set(tgt.x+Math.sin(az)*Math.cos(view.el)*view.dist,tgt.y+Math.sin(view.el)*view.dist,tgt.z+Math.cos(az)*Math.cos(view.el)*view.dist);cam.lookAt(tgt);if(window.__CINE&&!st.two){const c=window.__CINE();cam.position.set(c[0]-st.x*100,c[1],c[2]-st.y*100);cam.lookAt(c[3]-st.x*100,c[4],c[5]-st.y*100)}
     for(const g of Object.values(p2Bs))g.visible=false;C2.yawG.visible=!!st.two;if(st.two){const o=st.two;o.sea=st.sea;
       swap2();try{ZLb=P2ZL;const k=JSON.stringify([o.P,o.c]);if(k!==key){key=k;build(o.P,o.c)}ANIM(o,C2.view);
         yawG.position.set(o.x*100,0,o.y*100);yawG.rotation.y=-o.hdg*Math.PI/180;boat.position.y=(o.lift||0)*100/K;boat.rotation.x=o.pitch||0}finally{ZLb=null;swap2()}
       {if(!C2.bow){C2.bowM=bowM.clone();C2.bow=new T.Group();for(const sd of[-1,1]){const m=new T.Mesh(new T.PlaneGeometry(1.4,1),C2.bowM);m.rotation.x=-Math.PI/2;m.userData.sd=sd;m.renderOrder=3;C2.bow.add(m)}C2.yawG.add(C2.bow)}
-        const L2=o.P.L/2,vr=(o.v||0)*K,yb=0.12+(o.lift||0)*100/K;C2.bowM.opacity=Math.min(0.75,vr*0.3);C2.bow.children.forEach(m=>{const sd=m.userData.sd,len=L2*(0.3+0.3*Math.min(1,vr/2.5));m.scale.set(1,len,1);m.rotation.z=sd*0.55;m.position.set(sd*Math.sin(0.55)*len/2,yb,-L2*0.97+Math.cos(0.55)*len/2)})}
+        const L2=o.P.L/2,vr=(o.v||0)*K,yb=0.12+(o.lift||0)*100/K;C2.bowM.opacity=0;C2.bow.visible=false;C2.bow.children.forEach(m=>{const sd=m.userData.sd,len=L2*(0.3+0.3*Math.min(1,vr/2.5));m.scale.set(1,len,1);m.rotation.z=sd*0.55;m.position.set(sd*Math.sin(0.55)*len/2,yb,-L2*0.97+Math.cos(0.55)*len/2)})}
       const dx=(o.x-st.x)*100,dz=(o.y-st.y)*100;
       if(!view.split){const sep=Math.hypot(dx,dz),tg=new T.Vector3(dx/2,0.6*100/K,dz/2),dd=Math.max(view.dist,sep*0.75+45),el=Math.max(view.el,0.45);
       cam.position.set(tg.x+Math.sin(az)*Math.cos(el)*dd,tg.y+Math.sin(el)*dd,tg.z+Math.cos(az)*Math.cos(el)*dd);cam.lookAt(tg)}
@@ -3441,6 +3517,7 @@ renderList();use(BOATS[0]);readP();{const ob=document.querySelector('#types [dat
 { // startscherm: korte uitleg + keuze boot, wind en modus; altijd terug via 🏠 Start
   const O=$('startO');let wasP=false;
   {const im=$('stLogo');im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(LOGO_SVG)}
+  szMenu();
   const segs=['stPl','stBoat','stBoat2','stRace','stWind','stMode','stWedT','st2T','stBaan','stTeg'];segs.forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}));
   const val=id=>$(id).querySelector('button.on').dataset.v;
   const open=()=>{wasP=paused;paused=true;O.hidden=false;$('stNaam').value=ZL.speler||'';{const n=nextLvl();$('stOplS').textContent=DIP.length>=LES.length?'alle diploma\'s gehaald':'nu: '+LES[n].n}{const r=$('stReset');r.hidden=!DIP.length;r.textContent='↺ Zeilopleiding resetten';r.dataset.k='';
@@ -3470,7 +3547,7 @@ renderList();use(BOATS[0]);readP();{const ob=document.querySelector('#types [dat
     if(md==='twee')$('mode').click();
     blindStop();if(md==='blind')blindStart();
     const w2=md==='twee'&&val('st2T')==='wed';
-    wedStop();aiFew(true);if(md==='wed'||w2)wedStart(val('stWedT'),val('stBaan'),w2&&val('stTeg')==='nee');
+    SZ.on=false;SZ.again=false;wedStop();aiFew(true);if(md==='seiz')szStart();else if(md==='wed'||w2)wedStart(val('stWedT'),val('stBaan'),w2&&val('stTeg')==='nee');
     RACE.on=false;$('winO').hidden=true;$('cdO').hidden=true;if(md==='rond')$('rstart').click();if(md==='twee'&&!w2){RACE.len=val('stRace');setTimeout(newRace,0)}
     O.hidden=true;paused=false;$('pause').textContent='Pauze';SND.init()};
   addEventListener('keydown',e=>{if(!O.hidden&&e.key==='Enter')$('stGo').click()},true);
@@ -3483,7 +3560,7 @@ renderList();use(BOATS[0]);readP();{const ob=document.querySelector('#types [dat
   $('stNaam').addEventListener('keydown',e=>e.stopPropagation());
   {const im=$('dipLogo');im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(LOGO_SVG)}
   $('winNext').onclick=()=>{$('winO').hidden=true;BOATS.forEach((b,i)=>{Object.assign(b.S,{moored:false,x:26,y:20-i*3,hdg:60,v:0,heel:0,capT:0,hit:0,wallT:0});b.trim=30});newRace()};
-  $('wedNext').onclick=()=>{const l=WED.len;$('wedO').hidden=true;WED.res=null;wedStart(l);paused=false};$('wedHome').onclick=()=>{wedStop();$('hb_home').click()};
+  $('wedNext').onclick=()=>{if(SZ.again){SZ.again=false;$('wedO').hidden=true;szStart(true);paused=false;return}if(SZ.on){szNext();return}const l=WED.len;$('wedO').hidden=true;WED.res=null;wedStart(l);paused=false};$('cerX').onclick=()=>{if(window.__CER&&$('cerO').hidden===false){const n=+localStorage.getItem('zsBekers')||1;szCerEnd(n)}};$('wedHome').onclick=()=>{SZ.on=false;SZ.again=false;wedStop();$('hb_home').click()};
   $('blNext').onclick=()=>{$('blO').hidden=true;BL.on=false;blindStart();paused=false};$('blHome').onclick=()=>{$('blO').hidden=true;blindStop();$('hb_home').click()};
   $('winHome').onclick=()=>{$('winO').hidden=true;RACE.on=false;$('hb_home').click()};
   $('dipNext').onclick=()=>{$('dipO').hidden=true;Q.les={l:nextLvl(),i:0};newTask();paused=false};
