@@ -2519,7 +2519,7 @@ uniform float uRef,uOn,uT,uU,uHs,uLam,uA0,uSmF,uBV,uBL,uBB,uBS,uRip,uMH;uniform 
     const smokes=pick.map(h=>{const p=null;const N=14,pu=[];
       for(let k=0;k<N;k++){const m=new T.SpriteMaterial({map:tex,color:0xa9afb6,transparent:true,depthWrite:false,opacity:0,fog:true}),sp=new T.Sprite(m);worldG.add(sp);pu.push({sp,age:k/N,j:r2()*6.28})}
       return{h,p,pu,life:9+r2()*4}});
-    window.__SMOKE=smokes.length;PPL.push((t,dt)=>{const S0=BOATS[0].S;let fl=false;try{fl=!paused&&typeof sail==='function'&&sail().flap}catch(e){}SND.update(+$('wsp').value*(typeof G!=='undefined'?G.m:1),S0?Math.abs(S0.v):0,dt,fl)});
+    window.__SMOKE=smokes.length;PPL.push((t,dt)=>{const S0=BOATS[0].S;let fl=false;SND.update(+$('wsp').value*(typeof G!=='undefined'?G.m:1),S0?Math.abs(S0.v):0,dt,fl)});
     PPL.push((t,dt)=>{dt=dt||0;const wFrom=(+$('wdir').value+(typeof G!=='undefined'?G.d:0)+360)%360,wTo=(wFrom+180)*D2R,V=+$('wsp').value*(typeof G!=='undefined'?G.m:1),ux=Math.sin(wTo),uz=-Math.cos(wTo);
       for(const s of smokes){if(!s.p){scene.updateMatrixWorld(true);s.p=s.h.localToWorld(s.h.userData.chim.clone());worldG.worldToLocal(s.p)}for(const q of s.pu){q.age+=dt/s.life;if(q.age>1)q.age-=1;const a=q.age,T0=a*s.life,rise=Math.min(1.3,0.6+1.6/(1+V))*T0*(1-a*0.35),dr=V*0.55*T0;
         q.sp.position.set(s.p.x+(ux*dr+Math.sin(q.j+a*5)*0.25*a)*sm2,s.p.y+rise*sm2,s.p.z+(uz*dr+Math.cos(q.j+a*4)*0.25*a)*sm2);
