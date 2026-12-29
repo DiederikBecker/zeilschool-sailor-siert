@@ -1013,7 +1013,7 @@ SND.gull=function(vol,pan){if(!this.ac||!this.on)return;const ac=this.ac,t0=ac.c
     o.connect(f);f.connect(g);g.connect(out);o.start(t);o.stop(t+0.36)}};
 function makeBoat3D(cv){
   if(!window.THREE)return null;
-  const T=THREE, R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  const T=THREE, R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});if(R.debug)R.debug.checkShaderErrors=false; // geen onschuldige shader-waarschuwingen in de console
   // luchtwaas (zoals echt): hoe verder weg, hoe meer het beeld opgaat in blauwige lucht; naar de zon toe iets warmer en lichter
   const APF='vec3 apMix(vec3 col,float d,float cs,vec3 fc){float a=1.0-exp(-d/10000.0);vec3 hz=mix(fc*vec3(0.80,0.88,0.97),fc,smoothstep(3000.0,12000.0,d));hz=mix(hz,fc*vec3(1.03,1.0,0.90),pow(cs,6.0)*0.6);return mix(col,clamp(hz,0.0,1.0),a);}\n';
   {const C=T.ShaderChunk;C.fog_pars_vertex='#ifdef USE_FOG\nvarying float fogDepth;varying vec3 vFogV;\n#endif\n';
