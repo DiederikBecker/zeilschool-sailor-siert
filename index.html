@@ -2604,10 +2604,12 @@ uniform float uRef,uOn,uT,uU,uHs,uLam,uA0,uSmF,uBV,uBL,uBB,uBS,uRip,uMH;uniform 
        [-1,1].forEach((sx,i)=>setLimb(ca[i],SC(sx*0.2,0.47,0),SC(sx*0.06-ws*0.06,0.22,-0.3),0.3*sm,0.29*sm,pl(sx)));
        if(parts.trapW){ // 420: bij veel wind staat de bemanning in de trapeze, voeten op de rand, lichaam bijna plat buitenboord
          const want=st.trap&&duk<0.15?1:0;parts.trapF=(parts.trapF||0)+(want-(parts.trapF||0))*0.03;const tf=parts.trapF,tw2=parts.trapW;tw2.visible=tf>0.05;
-         if(tf>0.05){const zc=-L/2+2.25*sm,hip=new T.Vector3(ws*(0.7+0.85*tf)*sm,(0.09+0.31*tf)*sm,zc);cm.position.copy(hip);cm.rotation.set(0,ws*0.62*(1-tf),0);
+         if(tf>0.05){const zc=-L/2+2.25*sm,e=tf*tf*(3-2*tf);hullG.updateMatrixWorld(true);cm.updateMatrixWorld(true);
+           const fN=[-1,1].map(sx=>hullG.worldToLocal(cm.localToWorld(onFloor(cm,new T.Vector3((sx*0.12-ws*0.06)*sm,yF*sm,-0.5*sm),SC_)))); // waar de voeten staan als hij gewoon zit
+           const hip=cm.position.clone().lerp(new T.Vector3(ws*1.55*sm,0.4*sm,zc),e);cm.position.copy(hip);cm.rotation.set(0,cm.rotation.y*(1-e),0);
            cs.rotation.set(-0.08*(1-tf),0,-ws*(lean*1.05*(1-tf)+1.4*tf));hullG.updateMatrixWorld(true);
-           const ft=(x,z)=>toC(hullG.localToWorld(new T.Vector3(ws*0.8*sm,0.06*sm,zc+z*sm)));
-           [-1,1].forEach((sx,i)=>setLimb(cl[i],new T.Vector3(sx*0.1*sm,0.08*sm,0),ft(0,sx*0.12),0.42*sm,0.42*sm,new T.Vector3(0,1,-0.2)));
+           const ft=(i,z)=>{const h=fN[i].clone().lerp(new T.Vector3(ws*0.8*sm,0.06*sm,zc+z*sm),e);h.y+=Math.sin(Math.PI*e)*0.25*sm;return toC(hullG.localToWorld(h))}; // voeten schuiven mee: van de kuipbodem over de rand en weer terug
+           [-1,1].forEach((sx,i)=>setLimb(cl[i],new T.Vector3(sx*0.1*sm,0.08*sm,0),ft(i,sx*0.12),0.42*sm,0.42*sm,new T.Vector3(0,1,-0.3+0.1*e)));
            const top=hullG.localToWorld(tw2.userData.top.clone()),hk=cm.localToWorld(new T.Vector3(0,0.12*sm,0)),hl=hullG.worldToLocal(hk.clone());
            tw2.geometry.setFromPoints([tw2.userData.top,hl]);
            const hand=toC(hk.clone().lerp(top,0.07)),SC2=(x,y,z)=>toC(cs.localToWorld(new T.Vector3(x*sm,y*sm,z*sm)));
