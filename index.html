@@ -2653,6 +2653,8 @@ uniform float uRef,uOn,uT,uU,uHs,uLam,uA0,uSmF,uBV,uBL,uBB,uBS,uRip,uMH;uniform 
      blocks[0].position.copy(pts[0]);blocks[1].position.copy(pts[2]);blocks[2].position.copy(pts[3])}
   };
   const C2={yawG:new T.Group(),boat:new T.Group(),parts:{},zwM:null,foam:new T.Mesh(),key:'',view:{rud:0,mx:null}};C2.yawG.add(C2.boat);C2.yawG.visible=false;worldG.add(C2.yawG);
+  const CX=[0,1,2].map(()=>{const c={yawG:new T.Group(),boat:new T.Group(),parts:{},zwM:null,foam:new T.Mesh(),key:'',view:{rud:0,mx:null}};c.yawG.add(c.boat);c.yawG.visible=false;c.yawG.userData.noLod=1;worldG.add(c.yawG);return c}); // andere bootjes dichtbij: precies dezelfde boot en zeilers als jouw boot
+  const swapC=C=>{let t;t=yawG;yawG=C.yawG;C.yawG=t;t=boat;boat=C.boat;C.boat=t;t=parts;parts=C.parts;C.parts=t;t=zwM;zwM=C.zwM;C.zwM=t;t=foam;foam=C.foam;C.foam=t;t=key;key=C.key;C.key=t};
   const swap2=()=>{let t;t=yawG;yawG=C2.yawG;C2.yawG=t;t=boat;boat=C2.boat;C2.boat=t;t=parts;parts=C2.parts;C2.parts=t;t=zwM;zwM=C2.zwM;C2.zwM=t;t=foam;foam=C2.foam;C2.foam=t;t=key;key=C2.key;C2.key=t};
   const P2ZL={g:'j',pet:1,bril:0,broek:'lang',vest:'geel',petk:'blauw',shirt:'rood',nr:'2027',naam:''};
   // ---------- beeld "mooi": schaduwen, glans en spiegeling in het water, structuur in hout en zeildoek ----------
@@ -2815,10 +2817,17 @@ uniform float uRef,uOn,uT,uU,uHs,uLam,uA0,uSmF,uBV,uBL,uBB,uBS,uRip,uMH;uniform 
         const h2=o.hdg*Math.PI/180;view.f2=view.f2??h2;{let df=h2-view.f2;df=Math.atan2(Math.sin(df),Math.cos(df));view.f2+=df*0.04}
         const sm=100/K,o2t=(o.P&&o.P.type)||o.type||'opti';if(v2.type!==o2t){v2.type=o2t;v2.preset()}const az2=(v2.mode==='kant'?0:-view.f2)+v2.az,tg2=(o2t==='opti'?new T.Vector3(Math.sin(h2)*0.5*sm,1.15*sm,-Math.cos(h2)*0.5*sm):new T.Vector3(0,1.9*sm,0)).add(new T.Vector3(dx,0,dz));
         cam2.fov=o2t==='opti'?42:35;cam2.updateProjectionMatrix();cam2.position.set(tg2.x+Math.sin(az2)*Math.cos(v2.el)*v2.dist,tg2.y+Math.sin(v2.el)*v2.dist,tg2.z+Math.cos(az2)*Math.cos(v2.el)*v2.dist);cam2.lookAt(tg2)}}
+    { // andere bootjes: dichtbij precies dezelfde boot, zeilers en zeil als jouw boot; ver weg de lichte versie
+      const sm=100/K,TP={opti:OPTI,laser:LASER,feva:FEVA,v420:V420,valk:VALK},lst=aiList();
+      AI.forEach((a,i)=>{const C=CX[i];if(!C)return;const g=lst[i];const dx=a.x*100-st.x*100,dz=a.y*100-st.y*100,near=!a.off&&!PHONE&&Math.hypot(cam.position.x-(dx-0),cam.position.z-(dz-0))<100*sm;
+        C.yawG.visible=near;if(g&&near)g.visible=false;if(!near)return;
+        const Pm=toM({...(TP[a.type]||OPTI)}),hk=Math.min(1,(a.v||0)/3),o={P:Pm,type:a.type||'opti',x:a.x,y:a.y,hdg:a.hdg,hdgR:a.hdg*D2R,v:(a.v||0)/K,side:a.side||1,twa:a.twa||90,heel:Math.min(8,(a.v||0)*3),trim:a.twa<40?0:idealTrim(a.twa||90),flap:(a.twa||90)<40,rud:Math.max(-0.5,Math.min(0.5,(a.dh||0)*0.3)),cb:1,duck:-1,hike:hk,trap:false,gen:false,au:false,rr:0,vlF:0,lift:a.wz||0,pitch:a.wp||0,roll:a.wr||0,draftCm:(()=>{const T0=TP[a.type]||OPTI,sp=SPEC[a.type]||SPEC.opti;return (sp.hull+(sp.rig||0)+sp.crew)/1000/((T0.L/100)*(T0.B/100)*0.62)*100/K})(),L:Pm.L,B:Pm.B,c:a.c,sea:st.sea};
+        swapC(C);try{ZLb={...AIZL[i%AIZL.length],nr:String(1408+i*317),naam:''};const k=JSON.stringify([o.type,o.c]);if(k!==key){key=k;build(o.P,o.c)}ANIM(o,C.view);
+          yawG.position.set(a.x*100,0,a.y*100);yawG.rotation.y=-a.hdg*Math.PI/180;boat.position.y=(a.wz||0)*100/K;boat.rotation.x=a.wp||0}finally{ZLb=null;swapC(C)}})}
     if(SHEEP)SHEEP(st);
     { // kleine dingen in de verte (mensen, bootjes, details) niet tekenen als ze maar een paar pixels groot zouden zijn: scheelt veel werk
       view.mF=(view.mF||0)+1;if(view.mF===40)mergeStatic(false);else if(view.mF===100)mergeStatic(true);else if(view.mF===110)captureAO();
-      if(!view.lod){view.lod=[];view.lodI=0;const bx=new T.Box3(),sp=new T.Sphere(),skip=new Set([C2.yawG]),ws=new T.Vector3();
+      if(!view.lod){view.lod=[];view.lodI=0;const bx=new T.Box3(),sp=new T.Sphere(),skip=new Set([C2.yawG,...CX.map(c=>c.yawG)]),ws=new T.Vector3();
         const cnt=o=>{let m=0;o.traverse(c=>{if(c.isMesh)m++});return m};
         const add=(o,d)=>{for(const c of o.children){if(skip.has(c)||!c.visible||(c.userData&&(c.userData.ring||c.userData.noLod||c.userData.mergedAway)))continue;
           if(c.isMesh&&!c.isInstancedMesh){if(!c.geometry.boundingSphere)c.geometry.computeBoundingSphere();c.getWorldScale(ws);const r=c.geometry.boundingSphere.radius*Math.max(ws.x,ws.y,ws.z);if(r<3)view.lod.push([c,r*2.3+0.6]);continue}
@@ -3550,7 +3559,7 @@ renderList();use(BOATS[0]);readP();{const ob=document.querySelector('#types [dat
     r.onclick=e=>{e.stopPropagation();e.preventDefault();if(!r.dataset.k){r.dataset.k='1';r.textContent='Zeker? Klik nog eens';return}
       DIP.length=0;try{localStorage.setItem('zsDiploma','[]')}catch(e){}if(typeof Q!=='undefined')Q.les=null;$('stOplS').textContent='nu: '+LES[0].n;r.hidden=true}}
     const t=(BOATS[0].P&&SPEC[BOATS[0].P.type]&&BOATS[0].P.type)||'opti';$('stBoat').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===t))};
-  window.__startOpen=open;
+  window.__startOpen=open;$('hb_home').addEventListener('click',()=>setTimeout(()=>window.__oplSh&&window.__oplSh(),0));
   $('hb_home').onclick=open;
   $('hb_g').onclick=()=>{const b=BOATS[0];b.S.gen=!b.S.gen};addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.key.toLowerCase(),kt=b=>b.P.type==='feva'||SPI(b.P.type);
     if(two){const i=k==='k'?0:k==='f'?1:-1;if(i>=0&&kt(BOATS[i]))BOATS[i].S.gen=!BOATS[i].S.gen;return} // 2 spelers: rood K, blauw F
@@ -3560,10 +3569,13 @@ renderList();use(BOATS[0]);readP();{const ob=document.querySelector('#types [dat
   const plSet=()=>{const two2=val('stPl')==='2',mb=$('stMode');$('stB2w').hidden=!two2;$('st2Tw').hidden=!two2;mb.classList.toggle('off',two2);$('stMh').style.display=two2?'none':'';
     $('stB1h').innerHTML=two2?'<span style="color:#e63946">●</span> Boot speler 1 (rood · A D W S)':'Boot';
     const want=two2?'twee':(val('stMode')==='twee'?'vrij':val('stMode'));mb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===want))};
-  const wedSh=()=>{const p2=val('stPl')==='2',w2=p2&&val('st2T')==='wed';$('stWedw').hidden=p2?!w2:val('stMode')!=='wed';$('stTegw').hidden=!w2;$('stRacew').hidden=w2};$('st2T').addEventListener('click',()=>setTimeout(wedSh,0));$('stMode').addEventListener('click',()=>setTimeout(wedSh,0));$('stPl').addEventListener('click',()=>setTimeout(wedSh,0));setTimeout(wedSh,0);
+  const wedSh=()=>{const p2=val('stPl')==='2',w2=p2&&val('st2T')==='wed';$('stWedw').hidden=p2?!w2:val('stMode')!=='wed';$('stTegw').hidden=!w2;$('stRacew').hidden=w2};$('st2T').addEventListener('click',()=>setTimeout(wedSh,0));
+  const oplSh=()=>{const on=val('stPl')!=='2'&&val('stMode')==='opl';$('stBoat').querySelectorAll('button').forEach(x=>{const d=on&&x.dataset.v!=='opti';x.disabled=d;x.style.opacity=d?'0.35':'';if(on)x.classList.toggle('on',x.dataset.v==='opti')});
+    let n=$('stOplN');if(!n){n=document.createElement('small');n.id='stOplN';n.textContent='Bij de zeilopleiding (CWO 1, 2 en 3) zeil je in een Optimist, net als echt.';n.style.cssText='display:block;color:#2b7fa3;font-weight:600;margin:4px 0 6px';$('stBoat').after(n)}n.hidden=!on}; // zeilopleiding: alleen de Optimist
+  $('stMode').addEventListener('click',()=>setTimeout(oplSh,0));$('stPl').addEventListener('click',()=>setTimeout(oplSh,0));setTimeout(oplSh,0);window.__oplSh=oplSh;$('stMode').addEventListener('click',()=>setTimeout(wedSh,0));$('stPl').addEventListener('click',()=>setTimeout(wedSh,0));setTimeout(wedSh,0);
   $('stPl').addEventListener('click',()=>setTimeout(plSet,0));setTimeout(()=>{if(val('stMode')==='twee')$('stPl').querySelector('[data-v="2"]').click();plSet()},0);
   $('stGo').onclick=()=>{for(const B of BOATS)if(B.S)B.S.reefType=null;
-    const bt=val('stBoat'),w=+val('stWind'),md=val('stMode');ZL.speler=$('stNaam').value.trim();try{localStorage.setItem('zsZeiler',JSON.stringify(ZL))}catch(e){}Q.les=null;
+    const md=val('stMode'),bt=(md==='opl'&&val('stPl')!=='2')?'opti':val('stBoat'),w=+val('stWind');ZL.speler=$('stNaam').value.trim();try{localStorage.setItem('zsZeiler',JSON.stringify(ZL))}catch(e){}Q.les=null;
     const bt2=md==='twee'?val('stBoat2'):bt;const e0=edit;for(const i of[0,1]){edit=i;document.querySelector('#types [data-t='+(i?bt2:bt)+']').click()}edit=e0;use(BOATS[edit]);readP();
     $('wsp').value=w;$('wsp').dispatchEvent(new Event('input'));
     if(Q.on)$('hb_q').click();if(two)$('mode').click();BOATS.forEach(b=>b.C.on=false);
