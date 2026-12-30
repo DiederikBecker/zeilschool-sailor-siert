@@ -1899,17 +1899,37 @@ uniform float uRef,uOn,uT,uU,uHs,uLam,uA0,uSmF,uBV,uBL,uBB,uBS,uRip,uMH;uniform 
       if(rt>=0){rt+=dt;rings.forEach((m,i)=>{const q=rt-i*0.5;if(q<0||q>4){m.visible=false;return}m.visible=true;const R=(0.15+q*0.35)*sm;m.scale.set(R,R,1);m.position.set(rx*100,0.35,ry2*100);m.material.opacity=0.35*(1-q/4)});if(rt>6)rt=-1}})
   }
   { // af en toe een vogel: meeuwen die rustig grote rondjes boven het meer vliegen
-    const sm=100/K,wm=new T.MeshLambertMaterial({color:0xf4f4f0,side:T.DoubleSide}),tipM=new T.MeshLambertMaterial({color:0x3a3d40,side:T.DoubleSide}),bodyG=new T.SphereGeometry(0.09*sm,8,6);
-    const wing=sx=>{const g=new T.Group(),sg=new T.BufferGeometry();sg.setAttribute('position',new T.Float32BufferAttribute([0,0,-0.12,0,0,0.14,sx*0.55,0.02,0.02, sx*0.55,0.02,0.02,0,0,0.14,sx*0.5,0.03,0.12].map(v=>v*sm),3));sg.computeVertexNormals();g.add(new T.Mesh(sg,wm));
-      const o=new T.Group();o.position.set(sx*0.55*sm,0.02*sm,0.02*sm);g.add(o);const tg=new T.BufferGeometry();tg.setAttribute('position',new T.Float32BufferAttribute([0,0,0, 0,0,0.1, sx*0.45,-0.02,0.08].map(v=>v*sm),3));tg.computeVertexNormals();
-      const tw=new T.Mesh(tg,wm);o.add(tw);const tp=new T.Mesh(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute([sx*0.3,-0.013,0.04, sx*0.45,-0.02,0.08, sx*0.3,-0.013,0.09].map(v=>v*sm),3)),tipM);o.add(tp);g.userData.o=o;return g};
-    for(let i=0;i<4;i++){const b=new T.Group(),bd=new T.Mesh(bodyG,wm);bd.scale.set(0.8,0.8,3);b.add(bd);const L=wing(-1),Rw=wing(1);b.add(L,Rw);b.scale.setScalar(0.75);worldG.add(b);
+    const sm=100/K,ML=c=>new T.MeshLambertMaterial({color:c}),whtM=new T.MeshLambertMaterial({color:0xf6f6f2,emissive:0x5a5c5e}),gryM=new T.MeshLambertMaterial({color:0x7f8b96}),undM=new T.MeshLambertMaterial({color:0xf2f2ee,emissive:0x8c8e90,side:T.BackSide}),blkM=new T.MeshLambertMaterial({color:0x1c1e21,side:T.DoubleSide}),bekM=ML(0xf2c230),rodM=ML(0xd8332a),oogM=ML(0x111111),tailM=new T.MeshLambertMaterial({color:0xf6f6f2,emissive:0x6a6c6e,side:T.DoubleSide}),sph=new T.SphereGeometry(1,10,8);
+    // echte zilvermeeuw (~60 cm lang, spanwijdte ~1,45 m): witte kop en buik, zilvergrijze bovenkant van de vleugels, zwarte punten met witte vlekjes, gele snavel met rood vlekje
+    const poly=(pts,sx,y)=>{const g=new T.BufferGeometry(),v=[];pts.forEach(([x,z])=>v.push(sx*x*sm,y*sm,z*sm));const id=[];for(let k=1;k<pts.length-1;k++)id.push(0,k,k+1);
+      const n=(pts[1][0]-pts[0][0])*sx*(pts[2][1]-pts[0][1])-(pts[2][0]-pts[0][0])*sx*(pts[1][1]-pts[0][1]);if(n>0)for(let k=0;k<id.length;k+=3){const q=id[k+1];id[k+1]=id[k+2];id[k+2]=q} // normaal naar boven
+      g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setIndex(id);g.computeVertexNormals();return g};
+    const twoSide=(g,top,par)=>{par.add(new T.Mesh(g,top));par.add(new T.Mesh(g,undM))}; // boven grijs, onder wit
+    const wing=sx=>{const g=new T.Group();g.position.set(sx*0.05*sm,0.02*sm,-0.03*sm);
+      twoSide(poly([[0,-0.10],[0.27,-0.09],[0.27,0.09],[0,0.13]],sx,0),gryM,g); // arm
+      const o=new T.Group();o.position.set(sx*0.27*sm,0,0);g.add(o);
+      twoSide(poly([[0,-0.09],[0.22,-0.065],[0.2,0.1],[0,0.09]],sx,0),gryM,o); // hand
+      o.add(new T.Mesh(poly([[0.22,-0.065],[0.43,0.06],[0.2,0.1]],sx,0.001),blkM)); // zwarte vleugelpunt
+      o.add(new T.Mesh(poly([[0.33,0.01],[0.37,0.03],[0.33,0.05]],sx,0.003),new T.MeshLambertMaterial({color:0xffffff,side:T.DoubleSide}))); // wit vlekje (spiegel)
+      g.userData.o=o;return g};
+    const mkGull=()=>{const b=new T.Group(),m=(mat,x,y,z,sx2,sy,sz)=>{const e=new T.Mesh(sph,mat);e.position.set(x*sm,y*sm,z*sm);e.scale.set(sx2*sm,sy*sm,sz*sm);b.add(e);return e};
+      m(whtM,0,0,0,0.065,0.062,0.2); // lijf
+      m(gryM,0,0.03,0.01,0.05,0.03,0.12); // grijze rug
+      m(whtM,0,0.04,-0.2,0.05,0.048,0.058); // kop
+      [-1,1].forEach(sx=>m(oogM,sx*0.036,0.055,-0.225,0.008,0.008,0.008)); // oogjes
+      const bek=new T.Mesh(new T.ConeGeometry(0.014*sm,0.07*sm,6),bekM);bek.rotation.x=-Math.PI/2;bek.position.set(0,0.032*sm,-0.285*sm);b.add(bek);
+      m(rodM,0,0.022,-0.296,0.006,0.006,0.008); // rood vlekje onder op de snavel
+      b.add(new T.Mesh(poly([[-0.045,0.16],[0.045,0.16],[0.065,0.3],[-0.065,0.3]],1,0.005),tailM)); // staart
+      const L=wing(-1),Rw=wing(1);b.add(L,Rw);return{b,L,Rw}};
+    for(let i=0;i<4;i++){const {b,L,Rw}=mkGull();worldG.add(b);let fk=0;(window.__GULLS=window.__GULLS||[]).push(b);
       const fol=i<2;let cx=fol?2600:1500+Math.random()*3000,cz=fol?2000:900+Math.random()*2200;const rad=fol?(160+i*90):500+Math.random()*700,h=(fol?8+i*3:12+Math.random()*10)*sm,w=(0.018+Math.random()*0.012)*(Math.random()<0.5?1:-1),ph=Math.random()*6.28,fp=Math.random()*6;
       let cry=8+Math.random()*25;const wp=new T.Vector3();
       PPL.push((t,dt)=>{if(fol){const S0=BOATS[0].S;cx+=(S0.x*100-cx)*Math.min(1,(dt||0)*0.04);cz+=(S0.y*100-cz)*Math.min(1,(dt||0)*0.04)}
         const a=t*w+ph,x=cx+Math.cos(a)*rad,z=cz+Math.sin(a)*rad;b.position.set(x,h+Math.sin(t*0.3+ph)*2*sm,z);
-        cry-=dt||0;if(cry<=0){cry=18+Math.random()*40;b.getWorldPosition(wp);const cp=cam.position,d=wp.distanceTo(cp)/sm;if(d<90){const rx=new T.Vector3().subVectors(wp,cp).normalize(),right=new T.Vector3(1,0,0).applyQuaternion(cam.quaternion);SND.gull(0.05*Math.max(0.15,1-d/90),Math.max(-0.8,Math.min(0.8,rx.dot(right))))}}b.rotation.set(0,Math.atan2(-Math.sin(a)*w,Math.cos(a)*w)+Math.PI,-Math.sign(w)*0.18);
-        const fl=Math.sin(t*0.9+fp),flap=(fl>0.4?Math.sin(t*5.5+fp)*0.45:0.08);L.rotation.z=-flap;Rw.rotation.z=flap;L.userData.o.rotation.z=flap*0.6;Rw.userData.o.rotation.z=-flap*0.6})}
+        cry-=dt||0;if(cry<=0){cry=18+Math.random()*40;b.getWorldPosition(wp);const cp=cam.position,d=wp.distanceTo(cp)/sm;if(d<90){const rx=new T.Vector3().subVectors(wp,cp).normalize(),right=new T.Vector3(1,0,0).applyQuaternion(cam.quaternion);SND.gull(0.05*Math.max(0.15,1-d/90),Math.max(-0.8,Math.min(0.8,rx.dot(right))))}}const fw=Math.sin(t*0.33+fp)>0.55?1:0;fk+=(fw-fk)*Math.min(1,(dt||0)*2); // meestal zweven, af en toe een paar slagen
+        const ph2=t*2*Math.PI*2.8+fp,up=0.12+fk*(0.1+Math.sin(ph2)*0.55),hand=-0.12*(1-fk)-fk*Math.sin(ph2-0.7)*0.35+Math.sin(t*1.3+fp)*0.02;
+        b.rotation.set(-0.04-fk*0.06,Math.atan2(-Math.sin(a)*w,Math.cos(a)*w)+Math.PI,-Math.sign(w)*(0.32+Math.sin(t*0.5+fp)*0.06),'YXZ'); // scheef in de bocht
+        L.rotation.z=-up;Rw.rotation.z=up;L.userData.o.rotation.z=-hand;Rw.userData.o.rotation.z=hand})}
   }
   { const sm=100/K,g=new T.Group(),L=lm2=>new T.MeshLambertMaterial({color:lm2}),wood=L(0x7a4f2c),woodL=L(0x9b6a3d),wht=L(0xeeeae0),blu=L(0x2f5d7c),red=L(0xa8322a),dk=L(0x2a2d30);
     const NS=14,pos=[],idx=[],sec=[],LEN=4.6,bw=t=>{const u=1-t;return 0.95*Math.pow(Math.sin(Math.PI*Math.min(1,0.18+0.82*u)),0.6)*(u<0.12?0.75+u*2:1)}; // boeg vooraan (-z), brede spiegel achter bij de motor
