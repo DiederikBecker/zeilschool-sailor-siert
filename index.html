@@ -2441,7 +2441,7 @@ uniform float uRef,uOn,uT,uU,uHs,uLam,uA0,uSmF,uBV,uBL,uBB,uBS,uRip,uMH;uniform 
       const held=new T.Mesh(new T.BoxGeometry(0.22*su,0.06*su,0.16*su),new T.MeshLambertMaterial({color:0xffffff}));held.visible=false;held.position.set(0,-0.38*su,-0.04*su);wu.am[1].userData.el.add(held);
       // ritme: per kledingstuk ca. 9 s: naar de plek lopen, uit de mand pakken, omhoog, vastknijpen; daarna alles weer afhalen (droog)
       let st=0,ct=0,phase='hang',idx=3,wx=LX0+0.5*su;items.forEach((it,i)=>it.g.visible=i<idx);
-      const ease=k=>k*k*(3-2*k),arms=(a,e)=>{wu.am.forEach((m,i)=>{m.rotation.x=a;m.rotation.z=(i?-1:1)*Math.max(0,-a-1.2)*0.12;m.userData.el.rotation.x=e})};
+      const ease=k=>k*k*(3-2*k),arms=(a,e)=>{wu.am.forEach((m,i)=>{m.rotation.x=-a;m.rotation.z=(i?-1:1)*Math.max(0,-a-1.2)*0.12;m.userData.el.rotation.x=-e})};
       window.__WAS={wv,items,bkG,get phase(){return phase},get idx(){return idx},get ct(){return ct}};
       PPL.push(window.__WAS.f=(t,dt)=>{dt=Math.min(dt||0.016,0.05);
         // de was waait mee: hoe harder de wind, hoe schuiner (rustig, geen fladderen)
