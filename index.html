@@ -2533,9 +2533,22 @@ uniform float uRef,uOn,uT,uU,uHs,uLam,uA0,uSmF,uBV,uBL,uBB,uBS,uRip,uMH;uniform 
       [[2380,1],[2600,2],[2900,1],[3150,0]].forEach(([X,np],bi)=>{const Z=QZ-6,g=new T.Group();const st=new T.Mesh(new T.BoxGeometry(1.6*su,0.06*su,0.42*su),wood);st.position.y=0.45*su;g.add(st);
         const bk=new T.Mesh(new T.BoxGeometry(1.6*su,0.4*su,0.05*su),wood);bk.position.set(0,0.72*su,0.22*su);bk.rotation.x=-0.15;g.add(bk);
         for(const sx of[-0.7,0.7]){const l=new T.Mesh(new T.BoxGeometry(0.06*su,0.45*su,0.42*su),iron);l.position.set(sx*su,0.22*su,0);g.add(l)}
-        g.position.set(X,9,Z);g.rotation.y=Math.PI;dg.add(g);
-        const cl=[[0xe76f51,0x2a3550],[0x2f9e8f,0x4a4a3a],[0xf4a261,0x2a3550]];for(let k=0;k<np;k++){const cx=X+(np===1?0:(k?-0.4:0.4))*su,c=cl[(bi+k)%3],pp=place(mkP('zit',{shirt:c[0],pants:c[1]}),cx,Z+0.05*su,9+0.48*su-0.47*su+0.02,Math.PI);
+        g.position.set(X,9,Z);g.rotation.y=0;dg.add(g); // rugleuning aan de kant van het dorp: je kijkt naar het water en de boten
+        const cl=[[0xe76f51,0x2a3550],[0x2f9e8f,0x4a4a3a],[0xf4a261,0x2a3550]];for(let k=0;k<np;k++){const cx=X+(np===1?0:(k?-0.4:0.4))*su,c=cl[(bi+k)%3],pp=place(mkP('zit',{shirt:c[0],pants:c[1]}),cx,Z+0.02*su,9+0.48*su-0.47*su+0.02,0);
           const u=pp.userData,ph=pr()*20;PPL.push(t=>{u.hd.rotation.y=Math.sin(t*0.13+ph)*0.5})}});
+      // opa op het lege bankje: grijs haar, pet en wandelstok; zwaait als je langs vaart
+      {const X=3150,Z=QZ-6,op=place(mkP('zit',{shirt:0x6d6a5c,pants:0x3d3a33,shoe:0x3a2a1c,hair:0xd8d6d0,skin:0xeec3a0,long:false}),X-0.25*su,Z+0.02*su,9+0.48*su-0.47*su+0.02,0),u=op.userData;
+       const capM=HM(0x4a4740),cap=new T.Mesh(new T.CylinderGeometry(0.115*su,0.12*su,0.06*su,14),capM);cap.position.set(0,0.085*su,0.005*su);cap.rotation.x=-0.12;u.hd.add(cap);
+       const brim=new T.Mesh(new T.BoxGeometry(0.2*su,0.015*su,0.09*su),capM);brim.position.set(0,0.06*su,-0.115*su);brim.rotation.x=0.18;u.hd.add(brim);
+       const cane=new T.Mesh(new T.CylinderGeometry(0.014*su,0.014*su,0.9*su,6),HM(0x5a3b22));cane.position.set(X+0.35*su,9+0.44*su,Z-0.3*su);cane.rotation.x=-0.22;dg.add(cane);
+       const hook=new T.Mesh(new T.TorusGeometry(0.05*su,0.013*su,5,10,Math.PI),cane.material);hook.position.set(X+0.35*su-0.05*su,9+0.89*su,Z-0.2*su);hook.rotation.y=Math.PI/2;dg.add(hook);
+       let wave=0,cool=0,was=false;const base=u.am.map(m=>m.rotation.x);window.__OPA={op,get wave(){return wave},set wave(v){wave=v}};
+       PPL.push(window.__OPA.f=(t,dt)=>{dt=Math.min(dt||0.016,0.05);const S=window.ZS&&ZS.S;cool=Math.max(0,cool-dt);
+        if(S){const dx=S.x*100-X,dz=S.y*100-Z,d=Math.hypot(dx,dz)/su,near=d<35&&Math.abs(S.v)>0.3;if(near&&!was&&cool<=0){wave=3.5;cool=40}was=d<35;
+         // kijkt naar je boot als je dichtbij bent, anders rustig om zich heen
+         const want=d<60?Math.max(-1.1,Math.min(1.1,Math.atan2(-dx,-dz))):Math.sin(t*0.11)*0.4;u.hd.rotation.y+=(want-u.hd.rotation.y)*Math.min(1,dt*2)}
+        const a=u.am[1];if(wave>0){wave-=dt;const k=Math.min(1,Math.min(3.5-wave,wave)/0.5);a.rotation.x=base[1]+(1.9-base[1])*k;a.rotation.z=0.55*k;a.userData.el.rotation.z=0;a.userData.el.rotation.x=-0.15+(1.35+0.3*Math.sin(t*7))*k}
+        else{a.rotation.x=base[1];a.rotation.z=0;a.userData.el.rotation.x=-0.15}})}
       // vishandel: kratten met vis, een opgehangen net en fuiken
       {const X=2735,Z=QZ+100,y=yS(X)+0.4,cr=HM(0x9b7b55),ice=HM(0xdfeef2),fish=HM(0x9fb3bf);
        [[-2.2,0,0],[-1.4,0,0],[-1.8,0,0.5]].forEach(([dx,dz,dy])=>{const c=new T.Mesh(new T.BoxGeometry(0.75*su,0.32*su,0.5*su),cr);c.position.set(X+dx*su,y+(0.16+dy)*su,Z+dz*su);dg.add(c);
