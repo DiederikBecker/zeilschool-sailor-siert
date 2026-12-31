@@ -578,7 +578,7 @@ function wedKoers(A,B,wf){const brg=(Math.atan2(B[0]-A[0],-(B[1]-A[1]))/D2R+360)
 function wedLegs(W){const P=[W.C,...W.M,W.C];W.LG=[];for(let i=0;i<=W.M.length;i++)W.LG.push([P[i],P[i+1]]);W.RL=[];let acc=0;
   for(let i=W.M.length;i>=0;i--){W.RL[i]=acc;acc+=Math.hypot(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1])}W.TOT=acc}
 function wedCourse(wf,kind){kind=kind||'wl';const u=[Math.sin(wf*D2R),-Math.cos(wf*D2R)],r=[Math.cos(wf*D2R),Math.sin(wf*D2R)],RES=4,GW=POND.w*RES+1,GH=POND.h*RES+1;
-  if(!WEDFREE){WEDFREE=new Uint8Array(GW*GH);for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const x=i/RES,y=j/RES;let ok=lakeSD(x,y)<-1.2;
+  if(!WEDFREE){WEDFREE=new Uint8Array(GW*GH);for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const x=i/RES,y=j/RES;let ok=lakeSD(x,y)<-1.2&&depthAt(x,y)>2.5;
       if(ok)for(const [ix,iy,ir] of ISL)if(Math.hypot(x-ix,y-iy)<ir+0.75){ok=false;break}if(ok)for(const [bx,by] of GB)if(Math.hypot(x-bx,y-by)<0.8){ok=false;break}if(ok&&harbPush(x,y,0.9))ok=false;WEDFREE[j*GW+i]=ok?1:0}}
   const free=(x,y)=>{const i=Math.round(x*RES),j=Math.round(y*RES);return i>=0&&j>=0&&i<GW&&j<GH&&WEDFREE[j*GW+i]===1};
   const box=(cx,cy,s0,s1,e0,e1)=>{for(let s=s0;s<=s1+1e-6;s+=0.5)for(let e=e0;e<=e1+1e-6;e+=0.5)if(!free(cx+u[0]*s+r[0]*e,cy+u[1]*s+r[1]*e))return false;return true};
@@ -919,7 +919,7 @@ function heelFor(Fh){
 }
 
 function step(dt){if(P&&P.type==='valk')S.cb=1; // kielboot: vaste kiel
-  else if(isOpti()&&!zwOn())S.cb=(S.cb??1)+(idealCB(S.twa||0)-(S.cb??1))*Math.min(1,dt*1.2); // zwaard vanzelf goed
+  else if(isOpti()&&!zwOn()){const dr=DRAFT[P.type],fit=dr?Math.max(0,Math.min(1,(depthAt(S.x,S.y)-0.1-dr[0])/(dr[1]-dr[0]))):1;S.cb=(S.cb??1)+(Math.min(idealCB(S.twa||0),fit)-(S.cb??1))*Math.min(1,dt*(fit<1?3:1.2))} // zwaard vanzelf goed (en omhoog boven ondiep water)
   S.lu=luwte(S.x,S.y,S);const Vw=+$('wsp').value*G.m*S.lu, wFrom=(+$('wdir').value+G.d+360)%360;
   const diff=norm(wFrom-S.hdg); const twa=Math.abs(diff); S.twa=twa;
   {const nsd=diff>=0?-1:1;if(S.side&&nsd!==S.side&&S.capT<=0&&$('zelf').checked){const ov=twa<90,ts=Math.min(trimSet,S.trMin??trimSet);
@@ -976,7 +976,15 @@ function step(dt){if(P&&P.type==='valk')S.cb=1; // kielboot: vaste kiel
   const vs=S.v*Math.tan(S.lw)+0.009*Vw*(Aeff/(0.06*K*K))*(isOpti()?DG().drift*(1.6-0.6*(S.cb??1)):1);
   const h=S.hdg*D2R, fx=Math.sin(h), fy=-Math.cos(h), rx=Math.cos(h), ry=Math.sin(h);
   S.x+=(fx*S.v+rx*S.side*vs)*dt/K; S.y+=(fy*S.v+ry*S.side*vs)*dt/K; // kaart-eenheid = K meter
-  {const sv=lakeSD(S.x,S.y);S.shore=false;if(sv>-0.4){S.shore=true;const [gx,gz]=lakeGrad(S.x,S.y);S.wn=[-gx,-gz];S.wallT=2;S.x-=gx*(sv+0.4);S.y-=gz*(sv+0.4);if(S.v>0.05)S.hit=1.2;S.hitFront=true;S.v*=0.3}} bump(); if(S.hit>0)S.hit-=dt; if(S.wallT>0)S.wallT-=dt; if(S.leaveT>0)S.leaveT-=dt;if(S.moored&&(Math.abs(S.v)>0.35||Math.hypot(S.x-34.4,S.y-34.4)>2.5))S.moored=false;{const ab=document.getElementById('hb_a'),st=(S.moored||S.wallT>0&&S.v<0.5)&&!two;if(ab&&ab.hidden===st)ab.hidden=!st;if(ab&&!ab.hidden){const m=!!S.moored;if(ab.dataset.m!==String(m)){ab.dataset.m=m;ab.innerHTML=m?'⛵ Wegvaren <small>je ligt aan de steiger</small>':'✋ Afduwen <small>je zit vast</small>';ab.style.background=m?'#2f8f4e':''}}}{const tb=document.getElementById('hb_tr'),v4=!!(P&&P.type==='v420'&&!two);if(tb){if(tb.hidden===v4)tb.hidden=!v4;if(v4){const on=!!S.trap,tx=on?'🧗 Terug in de boot':'🧗 Trapeze';if(tb.dataset.t!==tx){tb.dataset.t=tx;tb.textContent=tx;tb.classList.toggle('on',on)}}}}{const vb=document.getElementById('hb_vl'),vt=P&&(P.type==='valk'||P.type==='v420'||P.type==='feva')&&!two,vs=!!(vt&&(S.vl||(S.twa||0)>=135));if(vb){if(vb.hidden===vs)vb.hidden=!vs;if(vs){const on=!!S.vl,tx=on?'🦋 Fok terug':'🦋 Vlinderen';if(vb.dataset.t!==tx){vb.dataset.t=tx;vb.textContent=tx;vb.classList.toggle('on',on)}}}}{const rb=document.getElementById('hb_rf'),vk=!!(P&&P.type==='valk'&&!two);if(rb){if(rb.hidden===vk)rb.hidden=!vk;if(vk){const n=S.reef||0,tx=n?'⛵ '+REEF.valk.name[n]:'⛵ Reven';if(rb.dataset.t!==tx){rb.dataset.t=tx;rb.textContent=tx;rb.classList.toggle('on',n>0)}}}const rw=document.getElementById('rigW'),la=!!(BOATS[0].P&&BOATS[0].P.type==='laser');if(rw&&rw.hidden===la){rw.hidden=!la}}{const gb=document.getElementById('hb_g'),fv=P&&(P.type==='feva'||SPI(P.type));{const zb=document.getElementById('hb_z'),kb=!!(P&&P.type==='valk');if(zb&&zb.hidden!==kb)zb.hidden=kb}{const bb=document.getElementById('hb_b'),on=bukOn()&&!two;if(bb){if(bb.hidden===on)bb.hidden=!on;if(on){const d=!!BOATS[0].S.duck,tx=d?'🧍 Rechtop':'🙇 Bukken';if(bb.textContent!==tx)bb.textContent=tx;bb.classList.toggle('on',d)}}}if(gb&&gb.hidden===fv)gb.hidden=!fv;if(gb&&fv){const lb=SPI(P.type)?'🪁 Spinnaker':'🪁 Gennaker';if(gb.textContent!==lb)gb.textContent=lb}if(gb)gb.classList.toggle('on',!!S.gen);if(!fv)S.gen=false}{const hb=document.getElementById('hb_hv'),nr=!two&&!S.moored&&!(S.leaveT>0)&&S===BOATS[0].S&&Math.abs(S.x-34.2)<1.7&&S.y>33.2&&S.y<36&&Math.abs(S.v)<1.3;if(hb&&hb.hidden===nr)hb.hidden=!nr}
+  {const sv=lakeSD(S.x,S.y);S.shore=false;if(sv>-0.4){S.shore=true;const [gx,gz]=lakeGrad(S.x,S.y);S.wn=[-gx,-gz];S.wallT=2;S.x-=gx*(sv+0.4);S.y-=gz*(sv+0.4);if(S.v>0.05)S.hit=1.2;S.hitFront=true;S.v*=0.3}}
+  { // ondiep: zwaard, roer of kiel raakt de bodem
+   const dp=depthAt(S.x,S.y),dr=DRAFT[P.type];S.dep=dp;S.scrape='';S.scr=0;
+   if(dr){if(P.type==='valk'){const o=dr[0]-dp;if(o>0){S.scrape='kiel';S.scr=Math.min(1,o*3+0.3);S.v*=Math.exp(-dt*(2+o*20));S.heel*=Math.exp(-dt*2);if(S.v<0.35){S.ground=true;S.wn=depthGrad(S.x,S.y);S.wallT=2;S.stuckT=0}}else S.ground=false}
+    else{const cbD=dr[0]+(S.cb??1)*(dr[1]-dr[0]),o=cbD-dp,o2=dr[2]-dp;S.ground=false;
+     if(o>0){S.scrape='zwaard';S.scr=Math.min(1,o*2.5+0.2);S.v*=Math.exp(-dt*o*7)}
+     if(o2>0){if(!S.scrape)S.scrape='roer';S.scr=Math.max(S.scr,Math.min(1,o2*3+0.2));S.v*=Math.exp(-dt*o2*5)}
+     if(dp<dr[0]+0.02){S.ground=true;S.v*=Math.exp(-dt*8);if(S.v<0.3){S.wn=depthGrad(S.x,S.y);S.wallT=2}}}}}
+  bump(); if(S.hit>0)S.hit-=dt; if(S.wallT>0)S.wallT-=dt; if(S.leaveT>0)S.leaveT-=dt;if(S.moored&&(Math.abs(S.v)>0.35||Math.hypot(S.x-34.4,S.y-34.4)>2.5))S.moored=false;{const ab=document.getElementById('hb_a'),st=(S.moored||S.wallT>0&&S.v<0.5)&&!two;if(ab&&ab.hidden===st)ab.hidden=!st;if(ab&&!ab.hidden){const m=!!S.moored;if(ab.dataset.m!==String(m)){ab.dataset.m=m;ab.innerHTML=m?'⛵ Wegvaren <small>je ligt aan de steiger</small>':'✋ Afduwen <small>je zit vast</small>';ab.style.background=m?'#2f8f4e':''}}}{const tb=document.getElementById('hb_tr'),v4=!!(P&&P.type==='v420'&&!two);if(tb){if(tb.hidden===v4)tb.hidden=!v4;if(v4){const on=!!S.trap,tx=on?'🧗 Terug in de boot':'🧗 Trapeze';if(tb.dataset.t!==tx){tb.dataset.t=tx;tb.textContent=tx;tb.classList.toggle('on',on)}}}}{const vb=document.getElementById('hb_vl'),vt=P&&(P.type==='valk'||P.type==='v420'||P.type==='feva')&&!two,vs=!!(vt&&(S.vl||(S.twa||0)>=135));if(vb){if(vb.hidden===vs)vb.hidden=!vs;if(vs){const on=!!S.vl,tx=on?'🦋 Fok terug':'🦋 Vlinderen';if(vb.dataset.t!==tx){vb.dataset.t=tx;vb.textContent=tx;vb.classList.toggle('on',on)}}}}{const rb=document.getElementById('hb_rf'),vk=!!(P&&P.type==='valk'&&!two);if(rb){if(rb.hidden===vk)rb.hidden=!vk;if(vk){const n=S.reef||0,tx=n?'⛵ '+REEF.valk.name[n]:'⛵ Reven';if(rb.dataset.t!==tx){rb.dataset.t=tx;rb.textContent=tx;rb.classList.toggle('on',n>0)}}}const rw=document.getElementById('rigW'),la=!!(BOATS[0].P&&BOATS[0].P.type==='laser');if(rw&&rw.hidden===la){rw.hidden=!la}}{const gb=document.getElementById('hb_g'),fv=P&&(P.type==='feva'||SPI(P.type));{const zb=document.getElementById('hb_z'),kb=!!(P&&P.type==='valk');if(zb&&zb.hidden!==kb)zb.hidden=kb}{const bb=document.getElementById('hb_b'),on=bukOn()&&!two;if(bb){if(bb.hidden===on)bb.hidden=!on;if(on){const d=!!BOATS[0].S.duck,tx=d?'🧍 Rechtop':'🙇 Bukken';if(bb.textContent!==tx)bb.textContent=tx;bb.classList.toggle('on',d)}}}if(gb&&gb.hidden===fv)gb.hidden=!fv;if(gb&&fv){const lb=SPI(P.type)?'🪁 Spinnaker':'🪁 Gennaker';if(gb.textContent!==lb)gb.textContent=lb}if(gb)gb.classList.toggle('on',!!S.gen);if(!fv)S.gen=false}{const hb=document.getElementById('hb_hv'),nr=!two&&!S.moored&&!(S.leaveT>0)&&S===BOATS[0].S&&Math.abs(S.x-34.2)<1.7&&S.y>33.2&&S.y<36&&Math.abs(S.v)<1.3;if(hb&&hb.hidden===nr)hb.hidden=!nr}
   const yaw=(twa>=start&&gier)?-lead()*5*(Fh0/(0.3*K*K))/Math.sqrt(K)*(diff>=0?1:-1):0; // loefgierig = draait de wind in
   S.hdg=(S.hdg+(steer*(25*Math.sqrt(0.305/(P.L/100))+110*S.v*0.305/(P.L/100))+yaw)*dt+360)%360;
   best=Math.max(best,S.v);maxHeel=Math.max(maxHeel,S.heel);
@@ -997,9 +1005,13 @@ SND.init=function(){if(this.started){if(this.ac&&this.ac.state==='suspended')thi
   // klapperend zeil: ruis die snel aan/uit gaat (brrrap)
   const s3=src(),ff=ac.createBiquadFilter();ff.type='bandpass';ff.frequency.value=300;ff.Q.value=0.8;const am=ac.createGain();am.gain.value=0.5;this.fg=ac.createGain();this.fg.gain.value=0;s3.connect(ff);ff.connect(am);am.connect(this.fg);this.fg.connect(this.master);
   const lfo=ac.createOscillator();this.buf=buf;lfo.type='sine';lfo.frequency.value=9;const lg=ac.createGain();lg.gain.value=0.35;lfo.connect(lg);lg.connect(am.gain);lfo.start();this.lfo=lfo;this.ff=ff;
+  // schuren over de bodem: korrelig zand-geluid (ruis door een smal filter, korrelig aan/uit)
+  const s4=src(),hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=700;const bp2=ac.createBiquadFilter();bp2.type='bandpass';bp2.frequency.value=1500;bp2.Q.value=0.9;const gr=ac.createGain();gr.gain.value=0.6;this.rg=ac.createGain();this.rg.gain.value=0;s4.connect(hp);hp.connect(bp2);bp2.connect(gr);gr.connect(this.rg);this.rg.connect(this.master);
+  const l2=ac.createOscillator();l2.type='square';l2.frequency.value=23;const l2g=ac.createGain();l2g.gain.value=0.4;l2.connect(l2g);l2g.connect(gr.gain);l2.start();this.l2=l2;this.bp2=bp2;
  }catch(e){}};
 SND.set=function(on){this.on=on;try{localStorage.setItem('zsGeluid',on?'1':'0')}catch(e){}if(this.master)this.master.gain.setTargetAtTime(on?1:0,this.ac.currentTime,0.3)};
-SND.update=function(wind,v,dt,flap){if(!this.ac)return;const t=this.ac.currentTime,wn=Math.min(1,wind/10);
+SND.update=function(wind,v,dt,flap,scr){if(!this.ac)return;const t=this.ac.currentTime,wn=Math.min(1,wind/10);
+  if(this.rg){const r=scr||0;this.rg.gain.setTargetAtTime(0.09*r,t,r>0?0.05:0.15);if(r>0&&Math.random()<dt*6){this.l2.frequency.setTargetAtTime(14+Math.random()*22,t,0.05);this.bp2.frequency.setTargetAtTime(1100+Math.random()*900,t,0.08)}}
   if(this.fg){const wv=Math.max(0.3,Math.min(1.2,wind/8)),fv=flap?0.018*wv:0;if(flap&&this.on){this.nS=(this.nS||0)-dt;if(this.nS<=0){this.snap(wv*(0.45+Math.random()*0.55));this.nS=(0.08+Math.random()*0.22)/Math.max(0.6,wv)}}this.fg.gain.setTargetAtTime(fv,t,flap?0.12:0.25);if(Math.random()<dt*3)this.lfo.frequency.setTargetAtTime(6+wind*0.6+Math.random()*4,t,0.2);this.ff.frequency.setTargetAtTime(240+wind*25,t,0.5)}
   this.wg.gain.setTargetAtTime(0.022*wn*Math.max(0,Math.min(1,((typeof G!=='undefined'?G.m:1)-1.06)/0.2)),t,1.5);this.wf.frequency.setTargetAtTime(350+500*wn,t,0.8);
   const vv=Math.min(1,v/4);this.sg.gain.setTargetAtTime(0.03*vv*vv,t,0.8);this.sf.frequency.setTargetAtTime(260+700*vv,t,0.5)};
@@ -1036,6 +1048,7 @@ function makeBoat3D(cv){
     uSun:{value:new T.Vector3(-40,42,-70).normalize()},uFog:{value:new T.Color(0xdff0f7)},uSkyH:{value:new T.Vector3(0.60,0.76,0.90)},uSkyZ:{value:new T.Vector3(0.085,0.25,0.62)},uSunC:{value:new T.Vector3(1.0,0.82,0.6)}};
   T.Material.prototype.onBeforeCompile=function(sh){if(sh&&sh.uniforms&&!sh.uniforms.uSunF)sh.uniforms.uSunF=wU.uSun}; // zonrichting voor de luchtwaas
 
+  {const w=240,h=144,d=new Uint8Array(w*h).fill(255),t=new T.DataTexture(d,w,h,T.LuminanceFormat);t.magFilter=t.minFilter=T.LinearFilter;t.wrapS=t.wrapT=T.ClampToEdgeWrapping;t.needsUpdate=true;wU.uDep={value:t};window.__DEPT={w,h,d,t};try{bakeDep()}catch(e){}} // diepte van het meer (voor licht, ondiep water)
   const CALM={w:120,h:72,dir:null};CALM.d=new Uint8Array(CALM.w*CALM.h).fill(255);{const t=new T.DataTexture(CALM.d,CALM.w,CALM.h,T.LuminanceFormat);t.magFilter=t.minFilter=T.LinearFilter;t.wrapS=t.wrapT=T.ClampToEdgeWrapping;t.needsUpdate=true;wU.uCalm.value=t}
   const calmUpd=()=>{const wd=+document.getElementById('wdir').value;if(CALM.dir!==null&&Math.abs(norm(wd-CALM.dir))<1)return;CALM.dir=wd;const wf=wd*D2R,bx=-Math.sin(wf),by=Math.cos(wf);
     for(let j=0;j<CALM.h;j++)for(let i=0;i<CALM.w;i++){const x=(i+0.5)/CALM.w*60,y=(j+0.5)/CALM.h*36;CALM.d[j*CALM.w+i]=lakeSD(x,y)>0?255:Math.round(255*shoreCalm(x,y,bx,by))}wU.uCalm.value.needsUpdate=true};
@@ -1049,7 +1062,7 @@ function makeBoat3D(cv){
     vec3 q=vec3(p.x+dsp.x*uSm,h*uSm,p.z+dsp.y*uSm);vH=h/max(uHs,1e-4);vN=n;vP=vec2(X,Y)+dsp;
     vec4 w=modelMatrix*vec4(q,1.0);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`;
   const wFS=`uniform sampler2D uRefl;uniform mat4 uRefM;uniform float uRefOn;uniform float uNoRef;uniform float uLite;
-uniform float uRef,uOn,uT,uU,uHs,uLam,uA0,uSmF,uBV,uBL,uBB,uBS,uRip,uMH;uniform sampler2D uCalm;uniform vec2 uCalmS;uniform vec4 uWk[18];uniform vec4 uWk2[12];uniform vec4 uB2;uniform float uB2V;uniform vec3 uB2P;uniform vec2 uB2D;uniform vec2 uBP,uBD,uBF;uniform vec4 uComp[5];uniform vec3 uSun,uFog,uSkyH,uSkyZ,uSunC;varying vec3 vW;varying vec3 vN;varying float vH;varying vec2 vP;
+uniform float uRef,uOn,uT,uU,uHs,uLam,uA0,uSmF,uBV,uBL,uBB,uBS,uRip,uMH;uniform sampler2D uCalm;uniform sampler2D uDep;uniform vec2 uCalmS;uniform vec4 uWk[18];uniform vec4 uWk2[12];uniform vec4 uB2;uniform float uB2V;uniform vec3 uB2P;uniform vec2 uB2D;uniform vec2 uBP,uBD,uBF;uniform vec4 uComp[5];uniform vec3 uSun,uFog,uSkyH,uSkyZ,uSunC;varying vec3 vW;varying vec3 vN;varying float vH;varying vec2 vP;
    // golfhelling per pixel: zelfde 5 golven als de natuurkunde + korte windgolfjes (zelfde steilheid, rollen met hun eigen snelheid)
    float hsh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
    float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hsh(i),hsh(i+vec2(1.0,0.0)),f.x),mix(hsh(i+vec2(0.0,1.0)),hsh(i+vec2(1.0,1.0)),f.x),f.y);}
@@ -1148,6 +1161,12 @@ uniform float uRef,uOn,uT,uU,uHs,uLam,uA0,uSmF,uBV,uBL,uBB,uBS,uRip,uMH;uniform 
     float hN=(h+rh)/max(uHs+0.10*uRef,1e-4);float wav=max(smoothstep(0.01,0.04,uHs),min(1.0,uRef*3.0));float up=clamp(hN,-1.0,1.0)*wav;
     vec3 deep=vec3(0.006,0.047,0.078),scat=vec3(0.014,0.155,0.165);float sunW=0.55+0.45*max(dot(n,uSun),0.0);
     vec3 base=(deep+scat*(0.30+0.5*max(up,0.0)))*sunW*(1.0-0.5*shd);
+    { // ondiep: je ziet het zand door het water heen. Licht gaat heen en terug (2x de diepte); rood verdwijnt het eerst, dus ondiep = licht zand, dieper = turquoise-groen
+     float dpt=texture2D(uDep,vP*uCalmS).r*5.0;
+     if(dpt<4.9){float rp=0.5+0.5*sin(dot(vP,vec2(0.83,0.56))*5.2+vn(vP*0.35)*5.0);float sv=vn(vP*0.12)*0.6+vn(vP*0.6)*0.4;
+      vec3 sand=vec3(0.52,0.45,0.30)*(0.80+0.20*sv)*(0.92+0.08*rp);vec3 att=exp(-dpt*2.0*vec3(0.62,0.24,0.33));
+      float lit=(0.55+0.45*max(uSun.y,0.0))*(1.0-0.45*shd);float fade=smoothstep(3.6,1.4,dpt);
+      vec3 shal=sand*att*lit+base*(1.0-exp(-dpt*0.9));base=mix(base,shal,fade);}}
     vec3 col=mix(base,sky,fres);
     float sp=pow(max(dot(rf,uSun),0.0),260.0);col+=vec3(1.0,0.93,0.82)*sp*(4.0+90.0*fres)*(1.0-shd);
     col*=mix(1.0,0.80,gn*clamp(uRip,0.,1.)*wavR); // windvlagen: donkere vlekken op het water
@@ -2541,7 +2560,7 @@ uniform float uRef,uOn,uT,uU,uHs,uLam,uA0,uSmF,uBV,uBL,uBB,uBS,uRip,uMH;uniform 
     const smokes=pick.map(h=>{const p=null;const N=14,pu=[];
       for(let k=0;k<N;k++){const m=new T.SpriteMaterial({map:tex,color:0xa9afb6,transparent:true,depthWrite:false,opacity:0,fog:true}),sp=new T.Sprite(m);worldG.add(sp);pu.push({sp,age:k/N,j:r2()*6.28})}
       return{h,p,pu,life:9+r2()*4}});
-    window.__SMOKE=smokes.length;PPL.push((t,dt)=>{const S0=BOATS[0].S;let fl=false;SND.update(+$('wsp').value*(typeof G!=='undefined'?G.m:1),S0?Math.abs(S0.v):0,dt,fl)});
+    window.__SMOKE=smokes.length;PPL.push((t,dt)=>{const S0=BOATS[0].S;let fl=false;const sc=b=>b&&b.S&&b.S.scr?b.S.scr*Math.min(1,Math.abs(b.S.v)/0.5+0.1):0;SND.update(+$('wsp').value*(typeof G!=='undefined'?G.m:1),S0?Math.abs(S0.v):0,dt,fl,Math.max(sc(BOATS[0]),two?sc(BOATS[1]):0))});
     PPL.push((t,dt)=>{dt=dt||0;const wFrom=(+$('wdir').value+(typeof G!=='undefined'?G.d:0)+360)%360,wTo=(wFrom+180)*D2R,V=+$('wsp').value*(typeof G!=='undefined'?G.m:1),ux=Math.sin(wTo),uz=-Math.cos(wTo);
       for(const s of smokes){if(!s.p){scene.updateMatrixWorld(true);s.p=s.h.localToWorld(s.h.userData.chim.clone());worldG.worldToLocal(s.p)}for(const q of s.pu){q.age+=dt/s.life;if(q.age>1)q.age-=1;const a=q.age,T0=a*s.life,rise=Math.min(1.3,0.6+1.6/(1+V))*T0*(1-a*0.35),dr=V*0.55*T0;
         q.sp.position.set(s.p.x+(ux*dr+Math.sin(q.j+a*5)*0.25*a)*sm2,s.p.y+rise*sm2,s.p.z+(uz*dr+Math.cos(q.j+a*4)*0.25*a)*sm2);
@@ -2855,6 +2874,25 @@ const ISL=[[2.6,2.4,1.3],[14.8,1.6,0.9],[17.2,10,1.4],[2.8,9.8,0.9],[10,6,0.6],[
  while(ISL.length<26&&tries<2000){tries++;const r=0.6+rr()*2.2,x=2+rr()*(POND.w-4),y=2+rr()*(POND.h-4);
   if(Math.hypot(x-MX,y-MY)<9)continue;if(lakeSD(x,y)>-(r+1.8))continue;if(ISL.some(([a,b,c2])=>Math.hypot(x-a,y-b)<r+c2+2.5))continue;ISL.push([x,y,r])}}
 {for(let i=ISL.length-1;i>=7;i--){const [x,y,r]=ISL[i];if(y+r>29.5&&x>18&&x<40)ISL.splice(i,1)}} // haven en zwemstrand vrijhouden: daar geen eiland voor de deur
+// ondiepe plekken (diepte in meter): een zandbank in open water, een ondiepe rand om elk eiland en het zwemstrand
+const SB=(()=>{let best=null,bs=-9;for(let x=6;x<=54;x+=0.5)for(let y=5;y<=31;y+=0.5){if(Math.hypot(x-MX,y-MY)<7||(y>27&&x>16&&x<44))continue;if(GB.some(([gx,gy])=>Math.hypot(x-gx,y-gy)<4))continue;
+  const c=Math.min(-lakeSD(x,y)-3,...ISL.map(([a,b,r])=>Math.hypot(x-a,y-b)-r-3));const sc=Math.min(c,1.2)-0.06*Math.hypot(x-MX,y-MY);if(c>0&&sc>bs){bs=sc;best=[x,y]}}if(!best)best=[42.5,14];return {x:best[0],y:best[1],a:0.6,rx:2.2,ry:0.9}})();
+const BEACH={x0:35.6,x1:39.2};
+function depthAt(x,y){let d=5;
+  {const dx=x-SB.x,dy=y-SB.y,c=Math.cos(SB.a),s2=Math.sin(SB.a),u=(dx*c+dy*s2)/SB.rx,v=(-dx*s2+dy*c)/SB.ry,w=0.12*Math.sin(x*2.1+y*1.3)+0.08*Math.sin(x*3.7-y*2.9),e=Math.hypot(u,v)*(1+w);
+   if(e<2.4){const t=Math.min(1,e/2.4),q=t<0.25?t/0.25*0.08:0.08+0.92*((t-0.25)/0.75)**1.3;d=Math.min(d,0.3+4.7*q)}}
+  for(const [ix,iy,r] of ISL){const dd=Math.hypot(x-ix,y-iy)-(r*0.95+0.3);if(dd<1.3){const t=Math.max(0,dd)/1.3;d=Math.min(d,0.15+4.85*Math.pow(t,1.6))}}
+  if(y>POND.h/2&&x>BEACH.x0-1.2&&x<BEACH.x1+1.2){const sd=-lakeSD(x,y);if(sd<4){const fx=Math.min(1,Math.min(x-BEACH.x0+1.2,BEACH.x1+1.2-x)/1.2),t=sd/4;d=Math.min(d,(0.05+4.95*t)*fx+5*(1-fx))}}
+  return d}
+const depthGrad=(x,y)=>{const e=0.15,gx=depthAt(x+e,y)-depthAt(x-e,y),gy=depthAt(x,y+e)-depthAt(x,y-e),l=Math.hypot(gx,gy);if(l>1e-4)return[gx/l,gy/l];const ax=x-SB.x,ay=y-SB.y,m=Math.hypot(ax,ay)||1;return[ax/m,ay/m]}; // wijst naar dieper water
+// diepgang (m): romp (of vaste kiel), zwaard helemaal omlaag, roer
+const DRAFT={opti:[0.12,0.84,0.45],laser:[0.15,0.79,0.6],feva:[0.15,0.85,0.55],v420:[0.15,0.96,0.6],valk:[0.85,0.85,0.6]};
+function bakeDep(){const D=window.__DEPT;if(!D||D.done)return;const c=document.createElement('canvas');c.width=D.w;c.height=D.h;const cx=c.getContext('2d'),im=cx.createImageData(D.w,D.h);
+  for(let j=0;j<D.h;j++)for(let i=0;i<D.w;i++){const x=(i+0.5)/D.w*60,y=(j+0.5)/D.h*36,dp=lakeSD(x,y)>0.3?5:depthAt(x,y),k=j*D.w+i;D.d[k]=Math.round(Math.min(1,dp/5)*255);
+   const a=lakeSD(x,y)>0?0:Math.pow(Math.max(0,Math.min(1,(2.8-dp)/2.4)),0.8)*0.8;im.data[k*4]=214;im.data[k*4+1]=236;im.data[k*4+2]=222;im.data[k*4+3]=Math.round(230*a)}
+  cx.putImageData(im,0,0);window.__SHC=c;D.t.needsUpdate=true;D.done=true}
+try{bakeDep()}catch(e){}
+window.__SHOAL={SB,depthAt,depthGrad,DRAFT};
 let rnd=7;const rand=()=>(rnd=(rnd*16807)%2147483647)/2147483647;
 const ISHAPE=ISL.map(([x,y,r])=>({p:[rand()*7,rand()*7,rand()*7],
   trees:Array.from({length:Math.round(r*6)},()=>({a:rand()*7,f:Math.sqrt(rand())*0.5,sz:0.24+rand()*0.14,pine:rand()<0.45})),
@@ -2862,6 +2900,7 @@ const ISHAPE=ISL.map(([x,y,r])=>({p:[rand()*7,rand()*7,rand()*7],
 let ZOOM=false, ZOOMED=false, WC, WX, WIMG;
 function drawLand(c,k){
   rnd=99;
+  if(window.__SHC){c.save();c.imageSmoothingEnabled=true;c.globalAlpha=1;c.globalCompositeOperation='source-over';c.drawImage(window.__SHC,0,0,POND.w*k,POND.h*k);c.restore()} // ondiepe plekken: lichte vlekken
   // lelieblaadjes
   for(let i=0;i<200;i++){const x=rand()*POND.w*k,y=rand()*POND.h*k,r=(0.1+rand()*0.12)*k;c.fillStyle="#3f8f5a";c.beginPath();c.arc(x,y,r,0.3,Math.PI*2-0.1);c.lineTo(x,y);c.fill();if(rand()<.3){c.fillStyle='#f6c1d6';c.beginPath();c.arc(x+2,y-2,3,0,7);c.fill()}}
   ISL.forEach(([x,y,r],n)=>{const sh=ISHAPE[n],cx=x*k,cy=y*k,Hh=r*k*0.2;
@@ -3207,6 +3246,10 @@ function tipRaw(){
     if(S.gbad)return 'Je '+nm+' klappert en remt: te hoog aan de wind. Aan de wind laat je hem in de zak (G), of val af naar ruime wind.';
     if(SPI(P.type)&&S.awa<85)return 'Halve wind met de spinnaker is lastig: hij trekt je vooral scheef. Val af naar ruime of voor de wind.';
     if(P.type==='feva'&&S.awa>158)return 'Recht voor de wind valt je gennaker in de luwte van het grootzeil. Loef iets op naar ruime wind en gijp heen en weer (afkruisen).'}
+  if(S.scrape){if(S.scrape==='kiel')return S.ground?['Vastgelopen! Je Valk heeft een vaste kiel van 85 cm en het is hier te ondiep. Duw af (✋) en vaar om het lichte water heen.','Vast op de zandbank! Een kielboot kan zijn kiel niet omhoog doen. Duw af (✋) en houd voortaan het donkere water aan.']:'Je kiel schuurt over de bodem! Stuur snel naar donker (dieper) water.';
+    if(S.ground)return 'Je zit vast op de bodem. Duw af (✋) en vaar naar donker water.';
+    if(S.scrape==='zwaard')return zwOn()?['Je zwaard schuurt over de bodem! Het is hier ondiep (licht water). Doe je zwaard omhoog (Z).','Krrr... je zwaard raakt de bodem. Zwaard omhoog (Z), dan kun je over de ondiepte.','Ondiep! Licht water = zand vlak onder je. Haal je zwaard op (Z).']:'Je zwaard schuurt over de bodem. Het is hier ondiep (licht water).';
+    return ['Je roer raakt de bodem. Het is hier heel ondiep: vaar terug naar donker water.','Je roer schuurt over het zand! Hier is het te ondiep, stuur naar dieper water.']}
   if(S.man){const m=S.man;if(m.k==='overstag')return m.ok?['Mooi overstag! Je zeil stond eerst strak.','Netjes overstag! Zeil strak, roer rustig om, en meteen weer op koers.','Goed gedaan! Een rustige overstag kost het minst vaart.']:'Overstag, maar je zeil stond nog los. Trek het eerst strak (▲), dan draaien.';
     return m.ok?['Mooie gijp! Rustig met het zeil ingehaald. Vier nu weer (▼).','Keurige gijp! Schoot in, giek over, en nu weer vieren (▼).','Mooi gegijpt! Zo zwaait de giek niet hard over.']:'Wilde gijp! De giek zwaaide hard over. Haal je schoot eerst in (▲), gijp, en vier daarna weer.'}
   if(d>4.2*K)return 'Hij ligt bijna onder water. Te zwaar! Minder lood of een bredere boot.';
@@ -3354,7 +3397,7 @@ function hud(){if(hudSplit())return;
   {const cb=S.cb??1,id=idealCB(S.twa),d=cb-id,ok=Math.abs(d)<0.2,op=isOpti();$('hZwR').style.display=$('hZwT').style.display=op?'':'none';$('hZwL').style.display=op?'':'none';
    $('hZw').textContent=cb>0.95?'omlaag':cb<0.05?'omhoog':cb>0.6?'bijna omlaag':cb>0.35?'half':'bijna omhoog';const zq=Math.max(0,1-Math.abs(d)/0.6);scl('hZwZ','hZwM',1-cb,1-id-0.2,1-id+0.2,true);$('hZwF').textContent=zq>0.85?'😀':zq>0.6?'🙂':zq>0.3?'😐':'😟'}
   showQ();blindStep();
-  $('tipBox').textContent=ENC.txt||$('tip').textContent;$('tipBox').style.color=ENC.txt?(ENC.must==='ik'&&ENC.who>=0?'#c4461f':'#2f6f2a'):'';
+  const enc=S.scrape?'':ENC.txt;$('tipBox').textContent=enc||$('tip').textContent;$('tipBox').style.color=enc?(ENC.must==='ik'&&ENC.who>=0?'#c4461f':'#2f6f2a'):'';
 }
 let last=performance.now(),acc=0;
 function loop(t){
@@ -3470,7 +3513,7 @@ if(B3){$('side').style.display='none';for(const i of['side3','s3heel','s3hint','
     zS.oninput=e=>setZ(+e.target.value/100);setZ(1);
     const qGo=on=>{Q.on=on;$('hb_q').classList.toggle('on',on);const qb2=document.getElementById('qBtn2');if(qb2)qb2.textContent=on?'Stop opdrachten':'Start opdrachten';if(on)newTask();showQ()};
     $('hb_q').onclick=()=>qGo(!Q.on);
-    window.__afd=(S)=>{if(!S||!S.wn)return;let[nx,ny]=S.wn;const l=Math.hypot(nx,ny)||1;nx/=l;ny/=l;const wF=(+$('wdir').value+G.d+360)%360;let best=null,bd=-9;for(const o of [-50,50,-90,90,-135,135]){const h=(wF+o+360)%360,vx=Math.sin(h*D2R),vy=-Math.cos(h*D2R),dd=vx*nx+vy*ny;if(dd>bd){bd=dd;best=h}}S.x+=nx*1.5/K;S.y+=ny*1.5/K;S.hdg=best;S.v=0.6;S.wallT=0;S.hit=0;S.stuckT=0};$('hb_a').onclick=()=>{if(S.moored&&Math.hypot(S.x-34.4,S.y-34.4)<1.6){window.__leaveDock();return}if(S.moored){S.wn=[0,-1];S.moored=false;S.leaveT=6}window.__afd(S);$('hb_a').hidden=true};$('qSkip').onclick=()=>newTask();
+    window.__afd=(S)=>{if(!S||!S.wn)return;let[nx,ny]=S.wn;const l=Math.hypot(nx,ny)||1;nx/=l;ny/=l;const wF=(+$('wdir').value+G.d+360)%360;let best=null,bd=-9;for(const o of [-50,50,-90,90,-135,135]){const h=(wF+o+360)%360,vx=Math.sin(h*D2R),vy=-Math.cos(h*D2R),dd=vx*nx+vy*ny;if(dd>bd){bd=dd;best=h}}if(S.ground&&typeof depthAt==='function'){const bo=(typeof BOATS!=='undefined')&&BOATS.find(b=>b.S===S),dr=DRAFT[(bo&&bo.P?bo.P:P).type]||DRAFT.opti,need=dr[0]+0.2;for(let k=0;k<60&&depthAt(S.x,S.y)<need;k++){const [gx,gy]=depthGrad(S.x,S.y);S.x+=gx*0.1;S.y+=gy*0.1}S.ground=false}S.x+=nx*1.5/K;S.y+=ny*1.5/K;S.hdg=best;S.v=0.6;S.wallT=0;S.hit=0;S.stuckT=0};$('hb_a').onclick=()=>{if(S.moored&&Math.hypot(S.x-34.4,S.y-34.4)<1.6){window.__leaveDock();return}if(S.moored){S.wn=[0,-1];S.moored=false;S.leaveT=6}window.__afd(S);$('hb_a').hidden=true};$('qSkip').onclick=()=>newTask();
     const zst=[1,0.75,0.5,0.25,0],zNext=c=>{let i=zst.findIndex(q=>Math.abs(q-(c??1))<0.01);return zst[(i+1)%zst.length]};
     $('hb_b').onclick=()=>{const o=BOATS[0].S;o.duck=!o.duck};
     const SPM={w:0,h:0,iw:0,ih:0};setInterval(()=>{if(!document.body.classList.contains('split')){SPM.w=SPM.h=0;return}const bs=[0,1].map(i=>document.getElementById('sbar'+i)).filter(sb=>sb&&!sb.hidden);if(!bs.length)return; // beide balken even groot: zelfde schaal voor rood en blauw
