@@ -2410,6 +2410,62 @@ uniform float uRef,uOn,uT,uU,uHs,uLam,uA0,uSmF,uBV,uBL,uBB,uBS,uRip,uMH;uniform 
       PPL.push((t,dt)=>{dt=dt||0.016;const S=window.ZS&&ZS.S;if(!S)return;const d=Math.hypot(S.x*100-3428,S.y*100-(QZ-140))/su; // afstand in meters
         const n=d<22;if(near===null)near=n;else if(n!==near&&(n||d>40)){near=n;say(pickT(n?HI:BYE))}
         if(talk>0){talk-=dt;u.am[0].rotation.x=-2.6+Math.sin(t*6)*0.35;u.am[0].rotation.z=-0.25;u.hd.rotation.y=0.3*Math.sin(t*1.3);if(talk<=0){bub.visible=false;u.am[0].rotation.x=0;u.am[0].rotation.z=0}}})}
+     // wasvrouw op de kade: hangt de was op aan een waslijn tussen twee palen, en haalt de droge was er weer af; de was waait zacht mee met de wind
+     {const LX0=2530,LN=4.6,LZ=QZ+10,KY2=9.9,LH=1.72,NS=7,wg=new T.Group();dg.add(wg);
+      const wood=HM(0x8a6a48),rope=new T.LineBasicMaterial({color:0xd9d4c8});
+      for(const i of[0,1]){const x=LX0+i*LN*su,pl=new T.Mesh(new T.CylinderGeometry(0.035*su,0.045*su,(LH+0.12)*su,7),wood);pl.position.set(x,KY2+(LH+0.12)*su/2,LZ);wg.add(pl);
+        const cr=new T.Mesh(new T.BoxGeometry(0.06*su,0.06*su,0.5*su),wood);cr.position.set(x,KY2+LH*su,LZ);wg.add(cr);
+        const ft=new T.Mesh(new T.CylinderGeometry(0.16*su,0.2*su,0.08*su,10),HM(0x8d8f91));ft.position.set(x,KY2+0.04*su,LZ);wg.add(ft)}
+      const lineY=t=>KY2+LH*su-Math.sin(Math.PI*t)*0.1*su;
+      {const pts=[];for(let i=0;i<=16;i++){const t=i/16;pts.push(new T.Vector3(LX0+t*LN*su,lineY(t),LZ))}wg.add(new T.Line(new T.BufferGeometry().setFromPoints(pts),rope))}
+      // kledingstukken (vorm als platte lap): shirt, handdoek, broek, sokken, laken
+      const shp=(pts)=>{const sh=new T.Shape();pts.forEach(([x,y],i)=>i?sh.lineTo(x*su,y*su):sh.moveTo(x*su,y*su));const g=new T.ShapeGeometry(sh);return g};
+      const GS={shirt:shp([[-0.28,0],[0.28,0],[0.42,-0.12],[0.34,-0.24],[0.24,-0.17],[0.24,-0.66],[-0.24,-0.66],[-0.24,-0.17],[-0.34,-0.24],[-0.42,-0.12]]),
+        towel:shp([[-0.26,0],[0.26,0],[0.26,-0.62],[-0.26,-0.62]]),
+        pants:shp([[-0.2,0],[0.2,0],[0.22,-0.78],[0.06,-0.78],[0,-0.22],[-0.06,-0.78],[-0.22,-0.78]]),
+        sock:shp([[-0.05,0],[0.05,0],[0.05,-0.2],[0.13,-0.25],[0.13,-0.3],[-0.05,-0.3]]),
+        sheet:shp([[-0.42,0],[0.42,0],[0.42,-0.95],[-0.42,-0.95]])};
+      const LAUN=[['towel',0xf2c21a],['shirt',0x2f6fb0],['sock',0xe94b3c],['pants',0x3b4f7a],['sheet',0xf4f1ea],['shirt',0xe58fa8],['towel',0x3aa35b]];
+      const pegM=HM(0xe9e4d8),items=LAUN.map(([k,c],i)=>{const t=(i+0.5)/NS,g=new T.Group();g.position.set(LX0+t*LN*su,lineY(t),LZ);wg.add(g);
+        const m=new T.MeshLambertMaterial({color:c,side:T.DoubleSide});const cl=new T.Mesh(GS[k],m);g.add(cl);if(k==='sock'){const c2=cl.clone();c2.position.x=0.16*su;g.add(c2)}
+        for(const px of[-0.17,0.17]){const pg=new T.Mesh(new T.BoxGeometry(0.025*su,0.07*su,0.03*su),pegM);pg.position.set((k==='sock'?0.08+px*0.4:px)*su,-0.01*su,0);g.add(pg)}
+        return {g,k,c,ph:pr()*6,x:g.position.x}});
+      // mand op een kistje, en de vrouw zelf (lange rok, schort, lang haar)
+      const crate=new T.Mesh(new T.BoxGeometry(0.5*su,0.42*su,0.4*su),HM(0x9b7a52));const bask=new T.Mesh(new T.CylinderGeometry(0.27*su,0.21*su,0.24*su,14,1,true),HM(0xc8a26a));bask.material.side=T.DoubleSide;
+      const bkb=new T.Mesh(new T.CircleGeometry(0.21*su,14),HM(0xb08d58));bkb.rotation.x=-Math.PI/2;const bkG=new T.Group();crate.position.y=0.21*su;bask.position.y=0.54*su;bkb.position.y=0.43*su;bkG.add(crate,bask,bkb);
+      const pile=new T.Mesh(new T.SphereGeometry(0.2*su,10,6,0,6.283,0,1.4),HM(0xf4f1ea));pile.scale.y=0.5;pile.position.y=0.6*su;bkG.add(pile);wg.add(bkG);
+      const wv=mkP('sta',{shirt:0x7fa7c9,pants:0x34405a,shoe:0x4a3a2c,long:true,hair:0x6b4a2c,skin:0xf1c9a5});const wu=wv.userData;
+      const skirt=new T.Mesh(new T.LatheGeometry([[0.2,0.02],[0.22,-0.1],[0.27,-0.42],[0.3,-0.66],[0,-0.66]].map(([r,y])=>new T.Vector2(r*su,y*su)),16),HM(0x34405a));skirt.scale.z=0.8;wu.hip.add(skirt);
+      const apron=new T.Mesh(new T.CylinderGeometry(0.235*su,0.29*su,0.5*su,12,1,true,-0.75,1.5),HM(0xf2efe6));apron.material.side=T.DoubleSide;apron.rotation.y=Math.PI;apron.scale.z=0.82;apron.position.set(0,-0.37*su,0);wu.hip.add(apron);
+      wv.position.set(LX0,KY2,LZ+0.45*su);wv.rotation.y=0;wg.add(wv);
+      const held=new T.Mesh(new T.BoxGeometry(0.22*su,0.06*su,0.16*su),new T.MeshLambertMaterial({color:0xffffff}));held.visible=false;held.position.set(0,-0.38*su,-0.04*su);wu.am[1].userData.el.add(held);
+      // ritme: per kledingstuk ca. 9 s: naar de plek lopen, uit de mand pakken, omhoog, vastknijpen; daarna alles weer afhalen (droog)
+      let st=0,ct=0,phase='hang',idx=3,wx=LX0+0.5*su;items.forEach((it,i)=>it.g.visible=i<idx);
+      const ease=k=>k*k*(3-2*k),arms=(a,e)=>{wu.am.forEach((m,i)=>{m.rotation.x=a;m.rotation.z=(i?-1:1)*Math.max(0,-a-1.2)*0.12;m.userData.el.rotation.x=e})};
+      window.__WAS={wv,items,bkG,get phase(){return phase},get idx(){return idx},get ct(){return ct}};
+      PPL.push(window.__WAS.f=(t,dt)=>{dt=Math.min(dt||0.016,0.05);
+        // de was waait mee: hoe harder de wind, hoe schuiner (rustig, geen fladderen)
+        const wf=(+document.getElementById('wdir').value||0)*Math.PI/180,bx=-Math.sin(wf),bz=Math.cos(wf),ws=Math.min(1,(+document.getElementById('wsp').value||4)/9);
+        for(const it of items){if(!it.g.visible)continue;const lt=it.k==='sheet'?0.75:it.k==='sock'?1.2:1;it.g.rotation.x=(-bz*0.55*ws+Math.sin(t*(1.1+it.ph*0.05)+it.ph)*0.06*ws)*lt;it.g.rotation.z=bx*0.08*ws+Math.sin(t*0.7+it.ph)*0.015}
+        // vrouw: lopen naar de plek onder de lijn, dan de beweging
+        const slot=phase==='hang'?idx:idx-1,tx=items[Math.max(0,Math.min(NS-1,slot))].x;
+        const bkX=Math.max(LX0+0.4*su,Math.min(LX0+(LN-0.4)*su,tx-0.5*su));bkG.position.set(bkX,KY2,LZ+0.22*su);const rb=Math.max(-1.3,Math.min(1.3,Math.atan2(-(bkX-wx),0.23*su)));
+        if(Math.abs(wx-tx)>0.5){const d=Math.sign(tx-wx);wx+=d*Math.min(Math.abs(tx-wx),0.7*su*dt);wv.position.x=wx;wv.rotation.y=d>0?-Math.PI/2:Math.PI/2;st+=dt*3.2;const s1=Math.sin(st)*0.35;wu.lg[0].rotation.x=s1;wu.lg[1].rotation.x=-s1;arms(-s1*0.5,-0.2);held.visible=phase==='take'&&false;ct=0;return}
+        wv.rotation.y=0;wu.lg[0].rotation.x=wu.lg[1].rotation.x=0;ct+=dt;
+        if(phase==='hang'){ // 0-2 s pakken uit de mand (links voor haar), 2-4 s omhoog, 4-6 s vastknijpen, 6-7 s terug
+          if(ct<0){arms(0,-0.15);wu.hd.rotation.y=Math.sin(t*0.3)*0.4}
+          else if(ct<2){wu.hd.rotation.y=0;const k=ease(Math.min(1,ct/1.4));wv.rotation.y=rb*k;arms(-0.7*k,-0.5*k);held.visible=ct>1.3;held.material.color.setHex(items[idx].c)}
+          else if(ct<4){const k=ease((ct-2)/2);wv.rotation.y=rb*(1-k);arms(-0.7-1.55*k,-0.5+0.35*k);held.visible=true}
+          else if(ct<6){arms(-2.25+Math.sin((ct-4)*5)*0.06,-0.15);held.visible=ct<4.6;if(ct>=4.6&&!items[idx].g.visible)items[idx].g.visible=true;wu.hd.rotation.x=-0.25}
+          else if(ct<7.2){const k=ease((ct-6)/1.2);arms(-2.25*(1-k),-0.15-0.05*k);wu.hd.rotation.x=-0.25*(1-k)}
+          else{ct=0;idx++;if(idx>=NS){phase='rust';ct=0}}}
+        else if(phase==='rust'){arms(0,-0.15);wu.hd.rotation.y=Math.sin(t*0.3)*0.5;if(ct>25){phase='take';ct=0;wu.hd.rotation.y=0}}
+        else if(phase==='take'){ // droge was eraf halen, van achter naar voren, in de mand
+          if(ct<2){const k=ease(ct/2);arms(-2.25*k,-0.15);wu.hd.rotation.x=-0.25*k}
+          else if(ct<3.5){arms(-2.25,-0.15);if(ct>2.6&&items[idx-1].g.visible){items[idx-1].g.visible=false;held.visible=true;held.material.color.setHex(items[idx-1].c)}}
+          else if(ct<5.5){const k=ease((ct-3.5)/2);wv.rotation.y=rb*k;arms(-2.25+1.55*k,-0.15-0.35*k);wu.hd.rotation.x=-0.25*(1-k)}
+          else if(ct<6.5){held.visible=false;const k=ease(Math.min(1,ct-5.5));wv.rotation.y=rb*(1-k);arms(-0.7*(1-k),-0.5*(1-k))}
+          else{ct=0;idx--;if(idx<=0){phase='hang';ct=-8}}}})}
      // prijsuitreiking op de kade (seizoen gewonnen): podium, instructeur, publiek dat klapt, vlaggen omhoog; beker blijft daarna in de haven staan
      {const PX=2700,PZ=QZ-12,KY=9,cg=new T.Group();cg.visible=false;dg.add(cg);
       const pod=(x,h,c)=>{const m=new T.Mesh(new T.BoxGeometry(1.25*su,h*su,1.1*su),HM(c));m.position.set(x,KY+h*su/2,PZ);cg.add(m);
